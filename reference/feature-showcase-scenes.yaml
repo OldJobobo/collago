@@ -1,0 +1,204 @@
+# feature-showcase-scenes.yaml — five scenes exercising the full declarative feature set
+#
+# Demonstrates: bg_image with colorize/vignette/wash, per-slot treatment overrides,
+# mixed declared + auto-allocated images, and all four layout families.
+# Outputs to ../watchmen-feature-showcase at 4k.
+output_resolution: 4k
+src_dir: /home/oldjobobo/Wallpapers/
+out_dir: ../watchmen-feature-showcase
+
+treatments:
+  bg_ink: { brightness: 0.74, saturation: 60 }
+  bg_cool: { brightness: 0.90, saturation: 90 }
+  bg_glow: { brightness: 0.94, saturation: 96 }
+  bg_smoke: { brightness: 0.82, saturation: 72 }
+  mid_hushed: { brightness: 0.72, saturation: 64 }
+  mid_dust: { brightness: 0.76, saturation: 58 }
+  mid_ghost: { brightness: 0.78, saturation: 0 }
+  mid_neutral: { brightness: 0.84, saturation: 80 }
+  fg_pop: { brightness: 1.05, saturation: 108 }
+  fg_neon: { brightness: 1.08, saturation: 116 }
+  fg_paper: { brightness: 1.02, saturation: 96 }
+  fg_bleach: { brightness: 1.04, saturation: 0 }
+
+scenes:
+  - name: show-1-ink-monolith
+    layout: monolith
+    background: [diagonal, "#4f2738", "#133f4b"]
+    bg_image:
+      source: wp7238492-watchmen-comic-wallpapers.jpg
+      fit: fill
+      blur: 6
+      brightness: 0.62
+      saturation: 0
+      vignette: 0.34
+      wash_blend: screen
+      wash_opacity: 0.36
+    treatment: { bg: bg_ink, mid: mid_hushed, fg: fg_pop }
+    shadow: hard
+    hero_images:
+      - watchmen-wallpaper-02d9f1b5979a513085bffb85c2d9f230.jpg
+      - wallhaven-x17rq3_LE_upscale_gentle_x2.jpg
+      - wp7238442.jpg
+    mid_images:
+      - wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
+      - wallhaven-8xkqz1_LE_upscale_gentle_x2.jpg
+      - watchmen-dr-manhattan-hd-pink-comics-page-wallpaper-12f1c2d02d066e7baad8526510181932.jpg
+    hero_slots:
+      - [1460, 820, 0, 1190, 240]
+      - [920, 520, -6, 180, 1280]
+      - [920, 520, 6, 2740, 1280]
+    mid_slots:
+      - [700, 390, -8, 140, 180, mid_ghost]
+      - [700, 390, 8, 3000, 180, mid_ghost]
+      - [680, 380, -10, 420, 760, mid_hushed]
+      - [680, 380, 10, 2740, 760, mid_hushed]
+      - [700, 390, -5, 1080, 1440, mid_dust]
+      - [700, 390, 5, 2060, 1440, mid_dust]
+
+  - name: show-2-neon-contact-sheet
+    layout: contact_sheet
+    background: [solid, "#1683b4", "#d04a77"]
+    bg_image:
+      source: wallhaven-1jd56v_LE_upscale_gentle_x2.jpg
+      fit: fill
+      blur: 14
+      brightness: 0.92
+      saturation: 92
+      colorize: "#167aa3"
+      colorize_amount: 18
+      vignette: 0.18
+      wash_blend: screen
+      wash_opacity: 0.20
+    treatment: { bg: bg_cool, mid: mid_neutral, fg: fg_paper }
+    shadow: soft
+    hero_images:
+      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg
+      - wallhaven-nev8o4_LE_upscale_gentle_x2.jpg
+      - wp7238479-watchmen-comic-wallpapers.jpg
+      - wallhaven-j81g2w_LE_upscale_gentle_x2.jpg
+    mid_images:
+      - wp7238450-watchmen-comic-wallpapers.jpg
+      - wp7238376-watchmen-comic-wallpapers.jpg
+      - wallhaven-m3kkrm.png
+    hero_slots:
+      - [900, 500, -3, 140, 120]
+      - [900, 500, 2, 1120, 90]
+      - [900, 500, -2, 2080, 120]
+      - [900, 500, 3, 120, 810]
+      - [900, 500, -3, 1100, 790]
+      - [900, 500, 2, 2080, 820]
+      - [900, 500, -2, 280, 1490]
+      - [900, 500, 3, 1630, 1480]
+    mid_slots:
+      - [520, 300, -7, 3180, 140, mid_dust]
+      - [520, 300, 7, 3170, 520, mid_dust]
+      - [520, 300, -6, 3160, 900, mid_ghost]
+      - [520, 300, 6, 3140, 1280, mid_ghost]
+      - [520, 300, -5, 3120, 1660, mid_dust]
+
+  - name: show-3-eclipse-bridge
+    layout: bridge_collapse
+    background: [radial, "#c07f32", "#1e2d67"]
+    bg_image:
+      source: wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
+      fit: fill
+      blur: 28
+      brightness: 0.72
+      saturation: 70
+      vignette: 0.17
+      wash_blend: multiply
+      wash_opacity: 0.28
+    treatment: { bg: bg_glow, mid: mid_dust, fg: fg_neon }
+    shadow: hard
+    hero_images:
+      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg
+      - wp7238480-watchmen-comic-wallpapers.jpg
+      - wallhaven-zxqwkj_LE_upscale_gentle (1).jpg
+      - wp7238489-watchmen-comic-wallpapers.jpg
+      - watchmen-wallpaper-02d9f1b5979a513085bffb85c2d9f230.jpg
+    mid_slots:
+      - [660, 360, -10, 990, 160, mid_ghost]
+      - [660, 360, 10, 2190, 160, mid_ghost]
+      - [720, 400, -8, 90, 930, mid_dust]
+      - [720, 400, 8, 3030, 930, mid_dust]
+      - [700, 390, -6, 1250, 1280, mid_hushed]
+      - [700, 390, 6, 1890, 1280, mid_hushed]
+    hero_slots:
+      - [1100, 620, -4, 140, 170, fg_bleach]
+      - [1260, 710, 0, 1280, 520, fg_neon]
+      - [1100, 620, 4, 2590, 170, fg_bleach]
+      - [980, 560, -3, 470, 1360, fg_paper]
+      - [980, 560, 3, 2390, 1360, fg_paper]
+
+  - name: show-4-rorschach-radial
+    layout: radial_bridge
+    background: [radial, "#806878", "#173e4f"]
+    bg_image:
+      source: watchmen-wallpaper-02d9f1b5979a513085bffb85c2d9f230.jpg
+      fit: fill
+      blur: 18
+      brightness: 0.74
+      saturation: 82
+      colorize: "#5f4c63"
+      colorize_amount: 22
+      vignette: 0.30
+      wash_blend: overlay
+      wash_opacity: 0.24
+    treatment: { bg: bg_smoke, mid: mid_hushed, fg: fg_paper }
+    shadow: hard
+    hero_images:
+      - wallhaven-m3kkrm.png
+      - wallhaven-x17rq3_LE_upscale_gentle_x2.jpg
+      - wp7238442.jpg
+      - wp7238470-watchmen-comic-wallpapers.jpg
+      - wp7238492-watchmen-comic-wallpapers.jpg
+    mid_slots:
+      - [760, 420, -7, 300, 980, mid_ghost]
+      - [740, 410, 8, 1020, 260, mid_dust]
+      - [760, 420, -8, 2700, 980, mid_ghost]
+      - [740, 410, -8, 2090, 250, mid_dust]
+      - [760, 420, 7, 1560, 1080, mid_hushed]
+      - [760, 420, -7, 1210, 1620, mid_hushed]
+      - [760, 420, 7, 1990, 1620, mid_hushed]
+    hero_slots:
+      - [900, 520, -4, 160, 210]
+      - [900, 520, 4, 2760, 210]
+      - [1280, 710, 0, 1280, 520]
+      - [980, 560, -2, 620, 1310]
+      - [980, 560, 2, 2240, 1310]
+
+  - name: show-5-sodium-bottom-strip
+    layout: radial_bottom_strip
+    background: [radial, "#cf833b", "#552748"]
+    bg_image:
+      source: 1920x1080-px-comics-watchmen-animals-horses-hd-art-wallpaper-d9d0e85d01ea5d4b26d7c82fc031263d.jpg
+      fit: fill
+      blur: 10
+      brightness: 0.88
+      saturation: 86
+      vignette: 0.16
+      wash_blend: over
+      wash_opacity: 0.10
+    treatment: { bg: bg_glow, mid: mid_neutral, fg: fg_pop }
+    shadow: hard
+    hero_images:
+      - wp7238450-watchmen-comic-wallpapers.jpg
+      - watchmen-dr-manhattan-hd-pink-comics-page-wallpaper-12f1c2d02d066e7baad8526510181932.jpg
+      - wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
+      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg
+      - wp7238489-watchmen-comic-wallpapers.jpg
+    mid_slots:
+      - [760, 420, 7, 280, 330, mid_dust]
+      - [740, 410, -8, 1180, 520, mid_hushed]
+      - [760, 420, 8, 2740, 360, mid_dust]
+      - [740, 410, -8, 3150, 1030, mid_ghost]
+      - [740, 410, 8, 1750, 900, mid_neutral]
+      - [760, 420, -7, 760, 980, mid_hushed]
+      - [800, 450, 5, 2570, 950, mid_neutral]
+    hero_slots:
+      - [1160, 650, -2, 1350, 120]
+      - [900, 520, -4, 80, 1320]
+      - [900, 520, 2, 1030, 1370]
+      - [900, 520, -2, 1980, 1370]
+      - [900, 520, 4, 2930, 1320]

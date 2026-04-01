@@ -1,0 +1,157 @@
+# Graphic Minimalist Watchmen Scene Definitions
+# Three scenes. Each built on one strong design decision.
+#
+# Principles:
+#   - One dominant panel per scene; everything else is subservient
+#   - Negative space is load-bearing — do not fill it
+#   - Zero rotation only — these are editorial, not kinetic
+#   - Treatments: fg always vivid/warm, mid always ghost/ink, bg always deep
+#   - bg_image lives beneath everything as invisible texture, not content
+#
+# Authoring loop:
+#   bash scripts/build-collages.sh --scenes-file scripts/minimalist-watchmen-scenes.yaml --validate-only --brief
+#   bash scripts/build-collages.sh --scenes-file scripts/minimalist-watchmen-scenes.yaml \
+#     --probe-render --preview-contact-sheet --out-dir /tmp/min-probe --brief
+#   bash scripts/build-collages.sh --scenes-file scripts/minimalist-watchmen-scenes.yaml --brief
+
+output_resolution: 4k
+src_dir: ../backgrounds-originals-graded
+out_dir: ../minimal-watchmen-scenes
+
+treatments:
+  # --- Foreground / hero panel treatments ---
+  fg_vivid:   { brightness: 1.04, saturation: 112 }  # clean vivid pop — primary hero panels
+  fg_warm:    { brightness: 1.02, saturation: 94 }   # warm natural color — paper-toned heroes
+
+  # --- Midground panel treatments ---
+  mid_ghost:  { brightness: 0.76, saturation: 0 }    # fully desaturated — invisible support
+  mid_ink:    { brightness: 0.66, saturation: 50 }   # near-silhouette — weight anchor
+  mid_haze:   { brightness: 0.82, saturation: 68 }   # muted color — secondary presence
+
+  # --- Background canvas treatments ---
+  bg_deep:    { brightness: 0.72, saturation: 54 }   # near-black atmospheric
+  bg_warm:    { brightness: 0.88, saturation: 84 }   # balanced warm canvas
+  bg_cool:    { brightness: 0.90, saturation: 88 }   # cinematic cold canvas
+
+scenes:
+  # ---------------------------------------------------------------------------
+  # 1. SENTINEL
+  #
+  # One figure. The entire left half of the canvas breathes as deliberate void.
+  # The hero monolith anchors the right. A single thin column on the far left
+  # acts as a counterweight — just enough to stop the composition tipping, not
+  # enough to compete. Like Rorschach standing alone in the rain.
+  #
+  # bg_image lives beneath everything as near-invisible grain and atmosphere.
+  # The left 1,800px of canvas is pure negative space. Do not fill it.
+  # ---------------------------------------------------------------------------
+  - name: sentinel-ink
+    layout: monolith
+    background: [vertical, "#1A1B25", "#0E0F14"]  # midnight navy → near-black
+    bg_image:
+      source: wp7238492-watchmen-comic-wallpapers.jpg
+      fit: fill
+      blur: 34
+      brightness: 0.26
+      saturation: 10
+      vignette: 0.56
+      wash_blend: multiply
+      wash_opacity: 0.44
+    treatment: { bg: bg_deep, mid: mid_ghost, fg: fg_vivid }
+    shadow: hard
+
+    # The monolith: massive vertical panel, right of center, near-full canvas height.
+    # 1540px wide × 2080px tall — dominates the right third and bleeds toward the
+    # canvas edges top and bottom.
+    hero_slots:
+      - [1540, 2080, 0, 2180, 40, fg_vivid]
+    hero_images:
+      - watchmen-dr-manhattan-wallpaper-820112d01dc61ebbca5872f5c0e82932.jpg
+
+    # One thin counterweight: 220px wide, tall, far left. Silent. Not two columns.
+    mid_slots:
+      - [220, 1680, 0, 220, 240, mid_ghost]
+    mid_images:
+      - wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
+
+  # ---------------------------------------------------------------------------
+  # 2. VIGIL
+  #
+  # Three equal panels as a graphic novel spread. Warm archival paper — the
+  # palette of aged newsprint and ink. Each column is an act; the gaps between
+  # them are silence.
+  #
+  # Geometry: 880px × 1720px panels with 300px breathing gaps on all sides.
+  # Left=300, center=1480, right=2660. Vertically centered (220px margins).
+  # Thin editorial strips above and below frame the triptych without adding
+  # visual noise — like crop marks on a proof sheet.
+  # ---------------------------------------------------------------------------
+  - name: vigil-triptych
+    layout: radial_triptych
+    background: [radial, "#EAD5C4", "#D8C4B4"]  # warm cream center → deeper paper edge
+    bg_image:
+      source: wp7238479-watchmen-comic-wallpapers.jpg
+      fit: fill
+      blur: 42
+      brightness: 1.06
+      saturation: 6
+      vignette: 0.14
+      wash_blend: multiply
+      wash_opacity: 0.09
+    treatment: { bg: bg_warm, mid: mid_ghost, fg: fg_warm }
+    shadow: soft
+
+    # Three equal vertical panels. 300px breathing gaps on all four sides.
+    # Total panel extent: x=300 to x=3540. y=220 to y=1940. Perfectly centered.
+    hero_slots:
+      - [880, 1720, 0, 300,  220, fg_warm]
+      - [880, 1720, 0, 1480, 220, fg_warm]
+      - [880, 1720, 0, 2660, 220, fg_warm]
+
+    # Editorial strips: full-width thin bands spanning the panel extent.
+    # They frame the composition like crop marks — structural, not decorative.
+    # Top strip sits 30px above panels; bottom strip sits 20px below.
+    mid_slots:
+      - [3240, 140, 0, 300, 50,   mid_ghost]   # top editorial strip
+      - [3240, 140, 0, 300, 1960, mid_ghost]   # bottom editorial strip
+
+  # ---------------------------------------------------------------------------
+  # 3. HORIZON
+  #
+  # Two horizontal bands in descending diagonal hierarchy: a wide primary panel
+  # anchored upper-left, a narrower secondary anchored lower-right. The eye
+  # enters the large panel and falls toward the smaller one. The upper-right
+  # and lower-left corners are void — two small accent panels acknowledge the
+  # emptiness without filling it. Cold electric blue: Dr. Manhattan's signature.
+  # ---------------------------------------------------------------------------
+  - name: manhattan-horizon
+    layout: radial_bottom_strip
+    background: [radial, "#1E4A7A", "#080E1C"]  # deep electric blue → near-black
+    bg_image:
+      source: watchmen-dr-manhattan-hd-pink-comics-page-wallpaper-12f1c2d02d066e7baad8526510181932.jpg
+      fit: fill
+      blur: 18
+      brightness: 0.42
+      saturation: 80
+      colorize: "#1A4070"
+      colorize_amount: 32
+      vignette: 0.48
+      wash_blend: multiply
+      wash_opacity: 0.36
+    treatment: { bg: bg_cool, mid: mid_ghost, fg: fg_vivid }
+    shadow: hard
+
+    # Primary: wide landscape band, left-anchored. Secondary: narrower, right-anchored,
+    # lower. The gap between them (260px) is intentional breathing room.
+    # Secondary uses mid_haze treatment — it recedes behind the primary.
+    hero_slots:
+      - [3000, 860, 0, 140,  300, fg_vivid]    # primary — wide, upper-left
+      - [2000, 520, 0, 1700, 1420, mid_haze]   # secondary — narrower, lower-right
+    hero_images:
+      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg
+
+    # Corner accents: small panels that sit in the void corners just enough to make
+    # the negative space feel intentional rather than accidental.
+    mid_slots:
+      - [380, 220, 0, 3260, 300,  mid_ghost]   # upper-right corner
+      - [380, 220, 0, 120,  1560, mid_ghost]   # lower-left corner

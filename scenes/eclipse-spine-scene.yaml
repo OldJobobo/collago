@@ -1,0 +1,93 @@
+# eclipse-spine-scene.yaml — two portrait-oriented eclipse layout scenes
+#
+# eclipse_spine: tall central hero flanked by portrait-crop panels, horizontal strip below.
+# eclipse_heart: radially-weighted central hero with corner mid panels forming a heart shape.
+# Both use a deep bg_image underlay with heavy vignette and soft-light wash.
+output_resolution: 4k
+src_dir: ../sources
+
+treatments:
+  bg_noir: { brightness: 0.72, saturation: 58 }
+  mid_smoke: { brightness: 0.80, saturation: 74 }
+  fg_glow: { brightness: 1.06, saturation: 112 }
+  fg_steel: { brightness: 0.98, saturation: 92 }
+
+scenes:
+  - name: eclipse-spine
+    layout: eclipse_spine
+    background: [radial, "#14304a", "#521f32"]
+    bg_image:
+      source: watchmen-dr-manhattan-hd-pink-comics-page-wallpaper-12f1c2d02d066e7baad8526510181932.jpg
+      fit: fill
+      blur: 20
+      brightness: 0.56
+      saturation: 18
+      colorize: "#1f5f83"
+      colorize_amount: 28
+      vignette: 0.36
+      wash_blend: soft-light
+      wash_opacity: 0.34
+    treatment: { bg: bg_noir, mid: mid_smoke, fg: fg_glow }
+    shadow: hard
+    hero_slots:
+      - [860, 1450, -4, 1460, 120, fg_glow]
+      - [640, 1120, -7, 520, 250, fg_steel]
+      - [640, 1120, 7, 2680, 250, fg_steel]
+      - [980, 540, -3, 220, 1480]
+      - [980, 540, 3, 2640, 1480]
+    mid_slots:
+      - [520, 300, -11, 210, 130]
+      - [520, 300, 10, 3110, 150]
+      - [560, 320, -8, 980, 180]
+      - [560, 320, 8, 2300, 180]
+      - [500, 290, -10, 90, 980]
+      - [500, 290, 10, 3250, 980]
+      - [620, 350, -6, 980, 1680]
+      - [620, 350, 6, 2240, 1680]
+
+  - name: eclipse-heart
+    layout: eclipse_heart
+    background: [radial, "#1a2848", "#6a2332"]
+    bg_image:
+      source: wp7238492-watchmen-comic-wallpapers.jpg
+      fit: fill
+      blur: 22
+      brightness: 0.50
+      saturation: 8
+      colorize: "#365d86"
+      colorize_amount: 24
+      vignette: 0.42
+      wash_blend: soft-light
+      wash_opacity: 0.38
+    treatment: { bg: bg_noir, mid: mid_smoke, fg: fg_glow }
+    shadow: hard
+    hero_images:
+      - wallhaven-m3kkrm.png
+      - watchmen-dr-manhattan-wallpaper-820112d01dc61ebbca5872f5c0e82932.jpg
+      - wp7238442.jpg
+      - wallhaven-x17rq3_LE_upscale_gentle_x2.jpg
+      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg
+    mid_images:
+      - wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
+      - wallhaven-j81g2w_LE_upscale_gentle_x2.jpg
+      - wallhaven-nev8o4_LE_upscale_gentle_x2.jpg
+      - wallhaven-8xkqz1_LE_upscale_gentle_x2.jpg
+      - wp7238480-watchmen-comic-wallpapers.jpg
+      - wp7238470-watchmen-comic-wallpapers.jpg
+      - wp7238479-watchmen-comic-wallpapers.jpg
+      - watchmen-wallpaper-02d9f1b5979a513085bffb85c2d9f230.jpg
+    hero_slots:
+      - [1320, 760, 0, 1260, 670, fg_glow]
+      - [700, 420, -7, 330, 250, fg_steel]
+      - [700, 420, 7, 2810, 250, fg_steel]
+      - [760, 440, -4, 470, 1460]
+      - [760, 440, 4, 2610, 1460]
+    mid_slots:
+      - [560, 320, -9, 170, 120]
+      - [560, 320, 9, 3110, 120]
+      - [620, 350, -6, 1080, 120]
+      - [620, 350, 6, 2140, 120]
+      - [560, 320, -10, 90, 930]
+      - [560, 320, 10, 3190, 930]
+      - [620, 350, -5, 1030, 1620]
+      - [620, 350, 5, 2190, 1620]

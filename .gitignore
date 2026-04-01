@@ -1,0 +1,9 @@
+# Rendered wallpaper output
+output/*
+!output/.gitkeep
+
+# Build artifacts
+/collago
+
+# Go test cache
+*.test

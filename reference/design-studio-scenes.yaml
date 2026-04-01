@@ -1,0 +1,238 @@
+# design-studio-scenes.yaml — five original wallpaper compositions
+#
+# Designed from graphic design first principles: strong focal hierarchy,
+# deliberate color temperature contrast, purposeful negative space, and
+# directional energy. Each scene has a distinct visual personality and
+# works at 4k (scales cleanly to QHD/HD via --probe-render).
+#
+# Authoring loop:
+#   bash scripts/build-collages.sh --scenes-file scripts/design-studio-scenes.yaml --validate-only --brief
+#   bash scripts/build-collages.sh --scenes-file scripts/design-studio-scenes.yaml \
+#     --probe-render --preview-contact-sheet --out-dir /tmp/ds-probe --brief
+#   bash scripts/build-collages.sh --scenes-file scripts/design-studio-scenes.yaml --brief
+output_resolution: 4k
+src_dir: ../backgrounds-originals-graded
+out_dir: ../watchmen-design-studio
+
+treatments:
+  # --- Foreground / hero panel treatments ---
+  fg_raw:    { brightness: 1.06, saturation: 114 }  # vivid saturated pop — use as focal accent
+  fg_golden: { brightness: 1.04, saturation: 96 }   # warm lift — suits amber/crimson grounds
+  fg_print:  { brightness: 1.02, saturation: 100 }  # faithful print color, clean and neutral
+  fg_cool:   { brightness: 0.97, saturation: 88 }   # slightly underexposed/muted — cold, cinematic
+  fg_bleach: { brightness: 1.04, saturation: 0 }    # hard B&W — archival, evidence-board feel
+  fg_steel:  { brightness: 0.98, saturation: 84 }   # muted color, steel-toned, recedes slightly
+
+  # --- Midground panel treatments ---
+  mid_ink:   { brightness: 0.66, saturation: 52 }   # near-silhouette — maximum depth separation
+  mid_ghost: { brightness: 0.76, saturation: 0 }    # fully desaturated — recedes behind heroes
+  mid_shadow: { brightness: 0.72, saturation: 68 }  # dark, retains color memory — moody anchor
+  mid_dust:  { brightness: 0.80, saturation: 60 }   # darker, low sat, warm — aged photo feel
+  mid_haze:  { brightness: 0.84, saturation: 78 }   # medium dark, slightly more present
+
+  # --- Background canvas treatments ---
+  bg_deep:   { brightness: 0.76, saturation: 60 }   # very dark — atmospheric, mystery scenes
+  bg_moody:  { brightness: 0.84, saturation: 78 }   # dark with retained color temperature
+  bg_neutral: { brightness: 0.88, saturation: 84 }  # balanced — lets the gradient breathe
+  bg_cool:   { brightness: 0.90, saturation: 90 }   # cooler and brighter — clean, cinematic
+
+scenes:
+  # ---------------------------------------------------------------------------
+  # 1. COVENANT
+  #
+  # Vertical sacred-geometry triptych. Three heroes form a spine down the
+  # center axis; wing panels flank at mid-height. Warm amber diagonal to
+  # midnight blue — the gradient reads warm at top, cold at bottom, biasing
+  # the eye downward into the large center anchor. Symmetrical with slight
+  # counter-rotation between upper/lower spine panels to keep it breathing.
+  #
+  # Compositional logic:
+  #   - Center hero (largest) is the visual terminus; eye enters at top, settles here
+  #   - Upper/lower heroes echo each other with opposing ±2° rotation
+  #   - Wing panels form a horizontal cross-axis at exactly the center height
+  #   - Mid panels fill the four quadrant corners and bridge the upper gap
+  # ---------------------------------------------------------------------------
+  - name: design-1-covenant
+    layout: vertical_spine
+    background: [vertical, "#5E3D14", "#10182A"]  # warm amber at top → cold midnight blue at bottom
+    treatment: { bg: bg_neutral, mid: mid_shadow, fg: fg_golden }
+    shadow: hard
+    hero_slots:
+      - [1000, 570, -2, 1420, 60]    # upper spine — slightly left-of-center, leaning away from center
+      - [1280, 720, 0,  1280, 740]   # center anchor — largest, dead center, no rotation
+      - [1000, 570, 2,  1420, 1530]  # lower spine — mirrors upper with opposite lean
+      - [840,  480, -5, 100,  740]   # left wing — holds the center height
+      - [840,  480, 5,  2900, 740]   # right wing — mirrors left
+    mid_slots:
+      - [680, 380, -8, 160,  110]    # top-left quadrant corner
+      - [680, 380, 8,  3000, 110]    # top-right quadrant corner
+      - [660, 370, -6, 110,  1310]   # left side, below wing height
+      - [660, 370, 6,  3070, 1310]   # right side, mirrors
+      - [640, 360, -4, 200,  1740]   # bottom-left
+      - [640, 360, 4,  3000, 1740]   # bottom-right
+      - [720, 410, -2, 760,  400]    # left bridge: fills gap between left wing and upper spine hero
+      - [720, 410, 2,  2400, 400]    # right bridge: symmetric mirror of left bridge
+
+  # ---------------------------------------------------------------------------
+  # 2. STATIC
+  #
+  # Dense evidence board. 8 heroes pack the frame in a ragged 4×2 grid with
+  # aggressive rotations (±9–11°). Per-slot treatment overrides alternate
+  # between hard B&W and vivid color — the feeling of photocopies and glossy
+  # prints pinned side by side on a detective's corkboard. Mid panels bridge
+  # the gap between the two rows and hold the left/right edges in place.
+  #
+  # The background is a flat near-black warm earth — it disappears entirely
+  # beneath the density of panels. The composition IS the wallpaper.
+  # ---------------------------------------------------------------------------
+  - name: design-2-static
+    layout: contact_sheet_dense
+    background: [solid, "#131210", "#131210"]  # flat near-black earth — aged cork/cardboard
+    treatment: { bg: bg_deep, mid: mid_dust, fg: fg_print }
+    shadow: hard
+    hero_slots:
+      - [940, 580, -11, 40,   60,  fg_bleach]  # R1-C1 — B&W
+      - [940, 580,  7,  980,  40,  fg_raw]     # R1-C2 — vivid pop
+      - [940, 580, -5,  1920, 55,  fg_bleach]  # R1-C3 — B&W
+      - [940, 580,  9,  2860, 40,  fg_steel]   # R1-C4 — muted steel
+      - [940, 580,  8,  80,   1320]             # R2-C1 — inherits scene fg_print
+      - [940, 580, -9,  1020, 1300, fg_bleach] # R2-C2 — B&W
+      - [940, 580,  6,  1960, 1320, fg_raw]    # R2-C3 — vivid pop
+      - [940, 580, -10, 2880, 1310, fg_bleach] # R2-C4 — B&W
+    mid_slots:
+      - [780, 440, -5,  560,  760, mid_ghost]  # center-left row bridge
+      - [780, 440,  5,  1700, 800, mid_dust]   # center row bridge
+      - [780, 440, -4,  2700, 760, mid_ghost]  # center-right row bridge
+      - [660, 370,  12, 80,   880, mid_ink]    # left edge anchor
+      - [660, 370, -12, 3120, 880, mid_ink]    # right edge anchor
+
+  # ---------------------------------------------------------------------------
+  # 3. THE NIGHT SHIFT
+  #
+  # Cinematic wide-screen with a clean lower third. Three heroes span the
+  # upper zone in a shallow arc — the center is largest (dominant focal
+  # point), flanking heroes recede at reduced size. Tall sentinels anchor
+  # the outer thirds, lower than the arc, creating a stable base for it.
+  # Mid panels populate the very top as a thin frieze. The lower third is
+  # empty cold-blue radial darkness — breath room and a place for the eye
+  # to rest. Like a movie title card at the top of the screen.
+  #
+  # A faint blurred bg_image sits below everything, cooled and multiplied
+  # into the gradient so it reads as atmosphere rather than image.
+  # ---------------------------------------------------------------------------
+  - name: design-3-night-shift
+    layout: cinematic_arc
+    background: [radial, "#1A3A5C", "#06060E"]  # cold steel blue center → near-black edges
+    bg_image:
+      source: wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
+      fit: fill
+      blur: 26
+      brightness: 0.46
+      saturation: 24
+      colorize: "#152A48"
+      colorize_amount: 28
+      vignette: 0.46
+      wash_blend: multiply
+      wash_opacity: 0.32
+    treatment: { bg: bg_cool, mid: mid_ghost, fg: fg_cool }
+    shadow: hard
+    hero_slots:
+      - [1000, 570, -3, 100,  680]   # left sentinel — distinctly lower tier, flanks the arc
+      - [820,  460, -2, 1100, 180]   # arc left — elevated, slightly smaller, recedes
+      - [1180, 670, 0,  1330, 320]   # arc center — dominant, highest point, no rotation
+      - [820,  460, 2,  2600, 180]   # arc right — mirrors arc left
+      - [1000, 570, 3,  2740, 680]   # right sentinel — mirrors left
+    mid_slots:
+      - [660, 370, -8, 200,  80]     # top-left accent
+      - [660, 370, -5, 920,  80]     # between left sentinel and arc left
+      - [700, 395, 0,  1620, 60]     # top-center, above arc center hero
+      - [660, 370,  5, 2320, 80]     # between arc right and right sentinel
+      - [660, 370,  8, 3000, 80]     # top-right accent
+
+  # ---------------------------------------------------------------------------
+  # 4. CASCADE
+  #
+  # Diagonal staircase descending from upper-left to lower-right. Five hero
+  # panels step down in size — each step rotates further clockwise, echoing
+  # the blood-red-to-midnight diagonal gradient. The eye tumbles down the
+  # composition. Mid panels scatter along the falls like debris shaken loose
+  # by the movement. High energy; best as full-bleed with no desktop icons.
+  #
+  # Rotation logic: -6, -3, 0, +3, +6 — the pivot at center panel (0°) is
+  # the hinge, before and after rotate symmetrically outward. Creates a
+  # sense of something large falling or collapsing.
+  # ---------------------------------------------------------------------------
+  - name: design-4-cascade
+    layout: diagonal_staircase
+    background: [diagonal, "#6E2030", "#0C1E3C"]  # blood red → deep midnight blue
+    treatment: { bg: bg_moody, mid: mid_ink, fg: fg_raw }
+    shadow: hard
+    hero_images:
+      # Declared in slot order to control the visual flow: vivid → vivid → atmospheric → fading → dark.
+      # Without this, the allocator puts the near-black Dr. Manhattan space image at step 2,
+      # creating an invisible void that breaks the cascade's visual continuity.
+      - wallhaven-nev8o4_LE_upscale_gentle_x2.jpg                             # step 1 — roses, vivid warm
+      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg               # step 2 — Comedian smiley, vivid orange
+      - wallhaven-1jd56v_LE_upscale_gentle_x2.jpg                             # step 3 — center pivot, atmospheric
+      - wallhaven-x17rq3_LE_upscale_gentle_x2.jpg                             # step 4 — silhouette, quieting
+      - watchmen-dr-manhattan-wallpaper-820112d01dc61ebbca5872f5c0e82932.jpg  # step 5 — dark space, smallest slot
+    hero_slots:
+      - [1320, 740, -6, 40,   40]    # step 1 — largest, top-left, most leftward tilt
+      - [1100, 620, -3, 700,  490]   # step 2 — medium-large, descending
+      - [920,  520, 0,  1480, 900]   # step 3 — center pivot, perfectly upright
+      - [780,  440, 3,  2280, 1260]  # step 4 — smaller, tilting right
+      - [660,  370, 6,  3060, 1600]  # step 5 — smallest, bottom-right, most rightward tilt
+    mid_slots:
+      - [660, 370, -9, 80,   820]    # left channel, beside step 1 lower edge
+      - [640, 360, -6, 360,  1380]   # left channel lower, beside step 2
+      - [620, 350, -3, 1200, 1590]   # below center pivot, flowing left
+      - [600, 340,  4, 2020, 540]    # upper right, above step 4 trajectory
+      - [580, 330,  7, 2700, 280]    # high upper right — fills the empty upper-right corner
+      - [560, 320, 10, 3220, 800]    # right edge mid-height
+      - [640, 360,  8, 3060, 1540]   # lower right — anchors below step 5
+
+  # ---------------------------------------------------------------------------
+  # 5. PERIPHERY
+  #
+  # Frame-within-the-frame. Heroes and mids crowd the edges, leaving the
+  # center dark and empty. Designed explicitly as a functional desktop
+  # background — apps, launcher, and taskbar live in the void at center.
+  # The panels watch from the periphery.
+  #
+  # Rotation logic: edge panels lean slightly outward (away from center),
+  # creating centrifugal tension rather than centripetal. The eye is
+  # pushed outward to the edges, preserving the dark center utility zone.
+  # A heavily vignetted bg_image bleeds in from the edges, softening
+  # transitions between the outer panels and the void.
+  # ---------------------------------------------------------------------------
+  - name: design-5-periphery
+    layout: perimeter_ring
+    background: [solid, "#0B0C10", "#0B0C10"]  # uniform near-black — center is the void
+    bg_image:
+      source: wp7238492-watchmen-comic-wallpapers.jpg
+      fit: fill
+      blur: 34
+      brightness: 0.36
+      saturation: 10
+      vignette: 0.58
+      wash_blend: soft-light
+      wash_opacity: 0.20
+    treatment: { bg: bg_deep, mid: mid_ghost, fg: fg_print }
+    shadow: hard
+    hero_slots:
+      - [980, 560, -4, 60,   80]    # top-left corner
+      - [1060, 600, 0, 1390, 40]   # top-center — largest top panel, dead center
+      - [980, 560,  4, 2800, 80]   # top-right corner — mirrors top-left
+      - [900, 510, -3, 60,   880]  # left-center sentinel
+      - [900, 510,  3, 2880, 880]  # right-center sentinel — mirrors
+      - [940, 530,  4, 120,  1560] # bottom-left
+      - [940, 530, -4, 2780, 1560] # bottom-right — mirrors
+    mid_slots:
+      - [680, 380, -8, 1100, 100]  # top-center, left of hero — fills gap
+      - [680, 380,  8, 2080, 100]  # top-center, right of hero — fills gap
+      - [640, 360, -10, 40,  460]  # left column upper
+      - [640, 360,  10, 3160, 460] # right column upper — mirrors
+      - [640, 360, -7,  40,  1400] # left column lower
+      - [640, 360,  7,  3160, 1400]# right column lower — mirrors
+      - [900, 510,  0,  1470, 1640]# bottom-center — the only center-region presence;
+                                   # large enough to anchor the void, small enough not to fill it

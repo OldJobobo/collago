@@ -1,0 +1,55 @@
+out_dir: ../comic-page-set
+
+treatments:
+  bg_dark:      { brightness: 0.82, saturation: 75 }   # neutral bg — keeps canvas in RGB
+  bg_newsprint: { brightness: 0.78, saturation: 0 }    # grayscale strip only
+  mid_vivid:    { brightness: 0.88, saturation: 96 }
+  fg_comic:     { brightness: 1.02, saturation: 108 }
+  fg_warm:      { brightness: 1.04, saturation: 112 }
+  fg_cool:      { brightness: 1.00, saturation: 104 }
+
+# Replicates the "comic page spread on black" aesthetic —
+# near-black radial background, 9 panels across 3 rows with mild
+# rotations and hard drop shadows.  The thin far-left strip echoes
+# the newspaper-headline sliver in the reference.
+scenes:
+  - name: comic-page-spread
+    layout: comic_page_spread
+    background: [radial, "#1c1c28", "#0a0a10"]
+    treatment: { bg: bg_dark, mid: mid_vivid, fg: fg_comic }
+    shadow: hard
+
+    # Hero layer — the three dominant panels
+    hero_images:
+      - wp7238479-watchmen-comic-wallpapers.jpg        # Dr. Manhattan on Mars (blue + pink)
+      - wp7238442.jpg                                   # City explosion / Nite Owl II (purple + orange fire)
+      - wp7238470-watchmen-comic-wallpapers.jpg         # Nite Owl action scene (amber)
+    hero_slots:
+      # Large centre-top (Dr. Manhattan / featured blue panel)
+      - [1180, 660, 0, 1330, 200, fg_cool]
+      # Bottom-left wide action/fire scene
+      - [1340, 500, -2, 160, 1610, fg_warm]
+      # Bottom-right wide figure emerging from smoke
+      - [1300, 500, 2, 2340, 1630, fg_warm]
+
+    # Mid layer — six supporting panels
+    mid_images:
+      - wp7238489-watchmen-comic-wallpapers.jpg         # Rorschach in rain alley (warm ochre)
+      - wp7238450-watchmen-comic-wallpapers.jpg         # Ozymandias TV wall (pink/magenta)
+      - wp7238480-watchmen-comic-wallpapers.jpg         # Nite Owl portrait (yellow/maroon)
+      - watchmen-dr-manhattan-hd-pink-comics-page-wallpaper-12f1c2d02d066e7baad8526510181932.jpg  # Mars palace (pink)
+      - wp7238376-watchmen-comic-wallpapers.jpg         # Rorschach on scaffold (purple/yellow city)
+      - wp7238492-watchmen-comic-wallpapers.jpg         # Psychedelic alien landscape (multi-colour)
+    mid_slots:
+      # Far-left narrow vertical strip (newspaper headlines)
+      - [190, 700, -3, 72, 170, bg_newsprint]
+      # Left of centre, top row
+      - [680, 400, -3, 330, 90, fg_comic]
+      # Right of centre, top row
+      - [640, 380, 3, 2420, 80, fg_comic]
+      # Far-right top (character close-up / face panel)
+      - [500, 420, -5, 3240, 150, fg_cool]
+      # Left-middle (Rorschach crouching / dark atmospheric)
+      - [840, 490, -2, 160, 800, fg_cool]
+      # Right-middle (Manhattan on Mars, psychedelic)
+      - [720, 450, 4, 2820, 820, fg_comic]
