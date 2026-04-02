@@ -2,6 +2,7 @@ package render
 
 import (
 	"fmt"
+	"os"
 	"path/filepath"
 
 	"collago/internal/config"
@@ -11,7 +12,7 @@ import (
 
 const hardShadowOffset = 6
 
-// ComposeScene renders one scene to an output JPEG.
+// ComposeScene renders one scene to an output PNG.
 // Phase 2 implements gradient background + panels + hard shadow.
 // Soft shadow (baked into panels) is added in Phase 3.
 func ComposeScene(rc *RenderConfig, sc *config.Scene, sa SceneAssignment) error {
@@ -26,7 +27,7 @@ func ComposeScene(rc *RenderConfig, sc *config.Scene, sa SceneAssignment) error 
 
 	bgBrightness, bgSaturation := treatmentBrightSat(rc.Treatments, "", bgSceneKey, rc.BgBrightness, rc.BgSaturation)
 
-	canvas, err := BuildBackground(rc.Spec, sc.Background.Style, sc.Background.ColorA, sc.Background.ColorB, bgBrightness, bgSaturation, sc.BgImage, rc.SrcDir)
+	canvas, err := BuildBackground(rc.Cache, rc.Spec, sc.Background.Style, sc.Background.ColorA, sc.Background.ColorB, bgBrightness, bgSaturation, sc.BgImage, rc.SrcDir)
 	if err != nil {
 		return fmt.Errorf("scene %s BuildBackground: %w", sc.Name, err)
 	}
@@ -41,7 +42,7 @@ func ComposeScene(rc *RenderConfig, sc *config.Scene, sa SceneAssignment) error 
 		scaledX := rc.Spec.ScalePos(sl.X, 'x')
 		scaledY := rc.Spec.ScalePos(sl.Y, 'y')
 
-		panel, err := BuildPanel("mid", shadowStyle, source, scaledW, scaledH, sl.Rotate, brightness, saturation)
+		panel, err := BuildPanel(rc.Cache, "mid", shadowStyle, source, scaledW, scaledH, sl.Rotate, brightness, saturation)
 		if err != nil {
 			return fmt.Errorf("scene %s mid[%d]: %w", sc.Name, i, err)
 		}
@@ -64,7 +65,7 @@ func ComposeScene(rc *RenderConfig, sc *config.Scene, sa SceneAssignment) error 
 		scaledX := rc.Spec.ScalePos(sl.X, 'x')
 		scaledY := rc.Spec.ScalePos(sl.Y, 'y')
 
-		panel, err := BuildPanel("hero", shadowStyle, source, scaledW, scaledH, sl.Rotate, brightness, saturation)
+		panel, err := BuildPanel(rc.Cache, "hero", shadowStyle, source, scaledW, scaledH, sl.Rotate, brightness, saturation)
 		if err != nil {
 			return fmt.Errorf("scene %s hero[%d]: %w", sc.Name, i, err)
 		}
@@ -78,13 +79,37 @@ func ComposeScene(rc *RenderConfig, sc *config.Scene, sa SceneAssignment) error 
 		}
 	}
 
-	// Write output JPEG.
-	outPath := filepath.Join(rc.OutDir, sc.Name+".jpg")
-	if err := canvas.SetImageCompressionQuality(uint(rc.Quality)); err != nil {
-		return fmt.Errorf("scene %s SetQuality: %w", sc.Name, err)
+	// Text layers render above image panels.
+	for i, tl := range sc.TextLayers {
+		text, err := BuildTextLayer(rc.Spec, tl)
+		if err != nil {
+			return fmt.Errorf("scene %s text[%d]: %w", sc.Name, i, err)
+		}
+		err = compositeText(canvas, text, tl.Gravity, rc.Spec.ScalePos(tl.X, 'x'), rc.Spec.ScalePos(tl.Y, 'y'))
+		text.Destroy()
+		if err != nil {
+			return fmt.Errorf("scene %s text[%d] composite: %w", sc.Name, i, err)
+		}
 	}
-	if err := canvas.WriteImage(outPath); err != nil {
+
+	// Write output PNG.
+	outPath := filepath.Join(rc.OutDir, sc.Name+".png")
+	tmpFile, err := os.CreateTemp(rc.OutDir, sc.Name+".*.tmp.png")
+	if err != nil {
+		return fmt.Errorf("scene %s create temp output: %w", sc.Name, err)
+	}
+	tmpPath := tmpFile.Name()
+	if err := tmpFile.Close(); err != nil {
+		_ = os.Remove(tmpPath)
+		return fmt.Errorf("scene %s close temp output: %w", sc.Name, err)
+	}
+	defer os.Remove(tmpPath)
+
+	if err := canvas.WriteImage(tmpPath); err != nil {
 		return fmt.Errorf("scene %s WriteImage: %w", sc.Name, err)
+	}
+	if err := os.Rename(tmpPath, outPath); err != nil {
+		return fmt.Errorf("scene %s rename output: %w", sc.Name, err)
 	}
 	return nil
 }

@@ -60,8 +60,8 @@ type BgImage struct {
 	Source         string   `yaml:"source"`
 	Fit            string   `yaml:"fit"`
 	Blur           float64  `yaml:"blur"`
-	Brightness     *float64 `yaml:"brightness"`     // nil → default 1.0
-	Saturation     *float64 `yaml:"saturation"`     // nil → default 100
+	Brightness     *float64 `yaml:"brightness"` // nil → default 1.0
+	Saturation     *float64 `yaml:"saturation"` // nil → default 100
 	Colorize       string   `yaml:"colorize"`
 	ColorizeAmount *float64 `yaml:"colorize_amount"` // nil → default 30
 	Vignette       float64  `yaml:"vignette"`
@@ -120,7 +120,8 @@ func (s *Slot) UnmarshalYAML(value *yaml.Node) error {
 // TextLayer defines a text overlay for a scene.
 type TextLayer struct {
 	Text             string  `yaml:"text"`
-	Mode             string  `yaml:"mode"`             // label | caption | ""→label
+	TextFile         string  `yaml:"text_file"`
+	Mode             string  `yaml:"mode"` // label | caption | pre | ""→label
 	Font             string  `yaml:"font"`
 	Fill             string  `yaml:"fill"`
 	StrokeColor      string  `yaml:"stroke_color"`
@@ -128,11 +129,19 @@ type TextLayer struct {
 	PointSize        int     `yaml:"point_size"`
 	Kerning          float64 `yaml:"kerning"`
 	InterlineSpacing int     `yaml:"interline_spacing"`
-	Opacity          float64 `yaml:"opacity"`           // 0–1
+	Opacity          float64 `yaml:"opacity"` // 0–1
 	Gravity          string  `yaml:"gravity"`
 	X                int     `yaml:"x"`
 	Y                int     `yaml:"y"`
-	Width            int     `yaml:"width"`             // required for caption mode
+	Width            int     `yaml:"width"` // required for caption mode
 	Height           int     `yaml:"height"`
 	Rotate           float64 `yaml:"rotate"`
+	ShadowColor      string  `yaml:"shadow_color"`
+	ShadowOpacity    float64 `yaml:"shadow_opacity"` // 0–1
+	ShadowBlur       float64 `yaml:"shadow_blur"`
+	ShadowX          int     `yaml:"shadow_x"`
+	ShadowY          int     `yaml:"shadow_y"`
+	GlowColor        string  `yaml:"glow_color"`
+	GlowOpacity      float64 `yaml:"glow_opacity"` // 0–1
+	GlowBlur         float64 `yaml:"glow_blur"`
 }

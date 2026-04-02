@@ -10,29 +10,70 @@ import (
 	"gopkg.in/gographics/imagick.v3/imagick"
 )
 
+const backgroundDitherOpacity = 0.035
+
 // BuildBackground creates the background layer: a gradient, optionally with a
-// bg_image blended over it.  Phase 4 adds the full bg_image pipeline.
+// bg_image blended over it. Derived backgrounds are cached for repeated scenes.
 // The returned wand is owned by the caller and must be Destroy()ed.
-func BuildBackground(spec canvas.Spec, style, colorA, colorB string, brightness, saturation float64,
+func BuildBackground(cache *renderCache, spec canvas.Spec, style, colorA, colorB string, brightness, saturation float64,
 	bgImage *config.BgImage, srcDir string,
 ) (*imagick.MagickWand, error) {
-	gradient, err := buildGradient(spec, style, colorA, colorB, brightness, saturation)
+	bgKey := backgroundCacheKey(spec, style, colorA, colorB, brightness, saturation, bgImage, srcDir)
+	if cache != nil {
+		if bg, ok := cache.CloneBackground(bgKey); ok {
+			return bg, nil
+		}
+		if err := cache.Once(bgKey, func() error {
+			if cached, ok := cache.CloneBackground(bgKey); ok {
+				cached.Destroy()
+				return nil
+			}
+			bg, err := buildBackgroundUncached(cache, spec, style, colorA, colorB, brightness, saturation, bgImage, srcDir)
+			if err != nil {
+				return err
+			}
+			cache.StoreBackground(bgKey, bg)
+			bg.Destroy()
+			return nil
+		}); err != nil {
+			return nil, err
+		}
+		if bg, ok := cache.CloneBackground(bgKey); ok {
+			return bg, nil
+		}
+		return nil, fmt.Errorf("background missing from cache: %s", bgKey)
+	}
+	return buildBackgroundUncached(cache, spec, style, colorA, colorB, brightness, saturation, bgImage, srcDir)
+}
+
+func buildBackgroundUncached(cache *renderCache, spec canvas.Spec, style, colorA, colorB string, brightness, saturation float64,
+	bgImage *config.BgImage, srcDir string,
+) (*imagick.MagickWand, error) {
+	gradient, err := buildGradient(cache, spec, style, colorA, colorB, brightness, saturation)
 	if err != nil {
 		return nil, err
 	}
 
 	if bgImage == nil {
+		if err := applyBackgroundDither(gradient); err != nil {
+			gradient.Destroy()
+			return nil, err
+		}
 		return gradient, nil
 	}
 
 	// Early-exit: wash_blend=over at opacity 1.0 → gradient fully covers image.
 	if (bgImage.WashBlend == "" || bgImage.WashBlend == "over") && bgImage.WashOpacity >= 1.0 {
+		if err := applyBackgroundDither(gradient); err != nil {
+			gradient.Destroy()
+			return nil, err
+		}
 		return gradient, nil
 	}
 
 	// Load and process bg image.
 	imgPath := filepath.Join(srcDir, bgImage.Source)
-	bgImg, err := buildBgImage(spec, bgImage, imgPath)
+	bgImg, err := buildBgImage(cache, spec, bgImage, imgPath)
 	if err != nil {
 		gradient.Destroy()
 		return nil, err
@@ -41,6 +82,10 @@ func BuildBackground(spec canvas.Spec, style, colorA, colorB string, brightness,
 	// If wash_opacity is 0, return bg image as-is (no gradient blend).
 	if bgImage.WashOpacity <= 0 {
 		gradient.Destroy()
+		if err := applyBackgroundDither(bgImg); err != nil {
+			bgImg.Destroy()
+			return nil, err
+		}
 		return bgImg, nil
 	}
 
@@ -51,11 +96,45 @@ func BuildBackground(spec canvas.Spec, style, colorA, colorB string, brightness,
 		return nil, err
 	}
 	gradient.Destroy()
+	if err := applyBackgroundDither(bgImg); err != nil {
+		bgImg.Destroy()
+		return nil, err
+	}
 	return bgImg, nil
 }
 
 // buildGradient creates a gradient canvas and applies bg brightness/saturation.
-func buildGradient(spec canvas.Spec, style, colorA, colorB string, brightness, saturation float64) (*imagick.MagickWand, error) {
+func buildGradient(cache *renderCache, spec canvas.Spec, style, colorA, colorB string, brightness, saturation float64) (*imagick.MagickWand, error) {
+	gradientKey := imageKey("gradient", spec.W, spec.H, style, colorA, colorB,
+		fmt.Sprintf("%.4f", brightness), fmt.Sprintf("%.4f", saturation))
+	if cache != nil {
+		if gradient, ok := cache.CloneGradient(gradientKey); ok {
+			return gradient, nil
+		}
+		if err := cache.Once(gradientKey, func() error {
+			if cached, ok := cache.CloneGradient(gradientKey); ok {
+				cached.Destroy()
+				return nil
+			}
+			gradient, err := buildGradientUncached(spec, style, colorA, colorB, brightness, saturation)
+			if err != nil {
+				return err
+			}
+			cache.StoreGradient(gradientKey, gradient)
+			gradient.Destroy()
+			return nil
+		}); err != nil {
+			return nil, err
+		}
+		if gradient, ok := cache.CloneGradient(gradientKey); ok {
+			return gradient, nil
+		}
+		return nil, fmt.Errorf("gradient missing from cache: %s", gradientKey)
+	}
+	return buildGradientUncached(spec, style, colorA, colorB, brightness, saturation)
+}
+
+func buildGradientUncached(spec canvas.Spec, style, colorA, colorB string, brightness, saturation float64) (*imagick.MagickWand, error) {
 	mw := imagick.NewMagickWand()
 
 	switch style {
@@ -101,11 +180,10 @@ func buildGradient(spec canvas.Spec, style, colorA, colorB string, brightness, s
 
 // buildBgImage loads, resizes, blurs, grades, colorizes, and vignettes the bg image.
 // Matches bash's append_bg_fit_ops + blur/brightness/saturation/colorize/vignette pipeline.
-func buildBgImage(spec canvas.Spec, bi *config.BgImage, imgPath string) (*imagick.MagickWand, error) {
-	mw := imagick.NewMagickWand()
-	if err := mw.ReadImage(imgPath); err != nil {
-		mw.Destroy()
-		return nil, fmt.Errorf("ReadImage %s: %w", imgPath, err)
+func buildBgImage(cache *renderCache, spec canvas.Spec, bi *config.BgImage, imgPath string) (*imagick.MagickWand, error) {
+	mw, err := loadSourceImage(cache, imgPath)
+	if err != nil {
+		return nil, err
 	}
 	mw.SetFirstIterator()
 
@@ -216,23 +294,12 @@ func buildBgImage(spec canvas.Spec, bi *config.BgImage, imgPath string) (*imagic
 	// Vignette: radial-gradient:none-black mask → Multiply composite.
 	// Matches bash: -size WxH radial-gradient:none-black -channel A -evaluate multiply <v> +channel -compose multiply -composite
 	if bi.Vignette > 0 {
-		vig := imagick.NewMagickWand()
-		if err := vig.SetSize(uint(spec.W), uint(spec.H)); err != nil {
-			vig.Destroy()
+		vig, err := buildVignette(cache, spec, bi.Vignette)
+		if err != nil {
 			mw.Destroy()
-			return nil, fmt.Errorf("vignette SetSize: %w", err)
+			return nil, err
 		}
-		if err := vig.ReadImage("radial-gradient:none-black"); err != nil {
-			vig.Destroy()
-			mw.Destroy()
-			return nil, fmt.Errorf("vignette ReadImage: %w", err)
-		}
-		if err := evalAlpha(vig, imagick.EVAL_OP_MULTIPLY, bi.Vignette); err != nil {
-			vig.Destroy()
-			mw.Destroy()
-			return nil, fmt.Errorf("vignette evalAlpha: %w", err)
-		}
-		err := mw.CompositeImage(vig, imagick.COMPOSITE_OP_MULTIPLY, true, 0, 0)
+		err = mw.CompositeImage(vig, imagick.COMPOSITE_OP_MULTIPLY, true, 0, 0)
 		vig.Destroy()
 		if err != nil {
 			mw.Destroy()
@@ -241,6 +308,72 @@ func buildBgImage(spec canvas.Spec, bi *config.BgImage, imgPath string) (*imagic
 	}
 
 	return mw, nil
+}
+
+func buildVignette(cache *renderCache, spec canvas.Spec, strength float64) (*imagick.MagickWand, error) {
+	key := imageKey("vignette", spec.W, spec.H, fmt.Sprintf("%.4f", strength))
+	if cache != nil {
+		if vig, ok := cache.CloneVignette(key); ok {
+			return vig, nil
+		}
+		if err := cache.Once(key, func() error {
+			if cached, ok := cache.CloneVignette(key); ok {
+				cached.Destroy()
+				return nil
+			}
+			vig, err := buildVignetteUncached(spec, strength)
+			if err != nil {
+				return err
+			}
+			cache.StoreVignette(key, vig)
+			vig.Destroy()
+			return nil
+		}); err != nil {
+			return nil, err
+		}
+		if vig, ok := cache.CloneVignette(key); ok {
+			return vig, nil
+		}
+		return nil, fmt.Errorf("vignette missing from cache: %s", key)
+	}
+	return buildVignetteUncached(spec, strength)
+}
+
+func buildVignetteUncached(spec canvas.Spec, strength float64) (*imagick.MagickWand, error) {
+	vig := imagick.NewMagickWand()
+	if err := vig.SetSize(uint(spec.W), uint(spec.H)); err != nil {
+		vig.Destroy()
+		return nil, fmt.Errorf("vignette SetSize: %w", err)
+	}
+	if err := vig.ReadImage("radial-gradient:none-black"); err != nil {
+		vig.Destroy()
+		return nil, fmt.Errorf("vignette ReadImage: %w", err)
+	}
+	if err := evalAlpha(vig, imagick.EVAL_OP_MULTIPLY, strength); err != nil {
+		vig.Destroy()
+		return nil, fmt.Errorf("vignette evalAlpha: %w", err)
+	}
+	return vig, nil
+}
+
+func backgroundCacheKey(spec canvas.Spec, style, colorA, colorB string, brightness, saturation float64, bgImage *config.BgImage, srcDir string) string {
+	if bgImage == nil {
+		return imageKey("background", spec.W, spec.H, style, colorA, colorB,
+			fmt.Sprintf("%.4f", brightness), fmt.Sprintf("%.4f", saturation), "none")
+	}
+	return imageKey("background", spec.W, spec.H, style, colorA, colorB,
+		fmt.Sprintf("%.4f", brightness), fmt.Sprintf("%.4f", saturation),
+		filepath.Join(srcDir, bgImage.Source), bgImage.Fit, fmt.Sprintf("%.4f", bgImage.Blur),
+		optionalFloat(bgImage.Brightness), optionalFloat(bgImage.Saturation),
+		bgImage.Colorize, optionalFloat(bgImage.ColorizeAmount),
+		fmt.Sprintf("%.4f", bgImage.Vignette), bgImage.WashBlend, fmt.Sprintf("%.4f", bgImage.WashOpacity))
+}
+
+func optionalFloat(v *float64) string {
+	if v == nil {
+		return "nil"
+	}
+	return fmt.Sprintf("%.4f", *v)
 }
 
 // blendGradient composites the gradient wash onto bgImg according to wash_blend and wash_opacity.
@@ -341,4 +474,30 @@ func colorFloats(color string) (r, g, b, a float64) {
 	defer pw.Destroy()
 	pw.SetColor(color)
 	return pw.GetRed(), pw.GetGreen(), pw.GetBlue(), pw.GetAlpha()
+}
+
+// applyBackgroundDither adds a subtle noise pass to backgrounds so JPEG output
+// bands less aggressively on smooth gradients.
+func applyBackgroundDither(mw *imagick.MagickWand) error {
+	noisy := mw.Clone()
+	if err := noisy.AddNoiseImage(imagick.NOISE_UNIFORM, 0); err != nil {
+		noisy.Destroy()
+		return fmt.Errorf("background noise: %w", err)
+	}
+
+	if err := evalRGB(mw, imagick.EVAL_OP_MULTIPLY, 1-backgroundDitherOpacity); err != nil {
+		noisy.Destroy()
+		return fmt.Errorf("background dither base scale: %w", err)
+	}
+	if err := evalRGB(noisy, imagick.EVAL_OP_MULTIPLY, backgroundDitherOpacity); err != nil {
+		noisy.Destroy()
+		return fmt.Errorf("background dither noisy scale: %w", err)
+	}
+
+	err := mw.CompositeImage(noisy, imagick.COMPOSITE_OP_PLUS, true, 0, 0)
+	noisy.Destroy()
+	if err != nil {
+		return fmt.Errorf("background dither composite: %w", err)
+	}
+	return nil
 }

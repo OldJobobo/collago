@@ -1,0 +1,181 @@
+# text-showcase-scenes.yaml — typography-led Watchmen wallpapers
+#
+# Quick checks:
+#   go run ./cmd/build-collages --scenes-file scenes/text-showcase-scenes.yaml --validate-only --brief
+#   go run ./cmd/build-collages --scenes-file scenes/text-showcase-scenes.yaml --probe-render --brief
+output_resolution: 4k
+src_dir: ../sources
+out_dir: ../output
+
+treatments:
+  bg_paper:   { brightness: 0.94, saturation: 88 }
+  bg_night:   { brightness: 0.84, saturation: 82 }
+  bg_ember:   { brightness: 0.88, saturation: 86 }
+  mid_hush:   { brightness: 0.74, saturation: 54 }
+  mid_ghost:  { brightness: 0.76, saturation: 0 }
+  fg_print:   { brightness: 1.02, saturation: 96 }
+  fg_steel:   { brightness: 0.98, saturation: 84 }
+
+scenes:
+  - name: text-show-1-watchmen-cover-grid
+    layout: cover_grid
+    background: [vertical, "#eed6a0", "#9d6a38"]
+    treatment: { bg: bg_paper, mid: mid_hush, fg: fg_print }
+    shadow: hard
+    hero_images:
+      - blood-clock-massacre.jpg
+      - city-skyline-fire.jpg
+      - alley-fight-purple.jpg
+    mid_images:
+      - rorschach-blot-reflection.jpg
+      - ozymandias-tv-wall.jpg
+      - manhattan-clock-alley.jpg
+    hero_slots:
+      - [760, 430, -5, 190, 1260]
+      - [980, 560, 0, 1430, 1180]
+      - [760, 430, 5, 2890, 1260]
+    mid_slots:
+      - [580, 320, -8, 180, 640]
+      - [580, 320, 8, 3080, 640]
+      - [560, 310, -6, 1640, 1600]
+    text_layers:
+      - text: THE ORIGINAL GRAPHIC NOVEL
+        mode: label
+        fill: "#7d4125"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 58
+        kerning: 5
+        gravity: north
+        x: 0
+        y: 170
+      - text: WATCHMEN
+        mode: label
+        fill: "#fff7e7"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 290
+        kerning: 16
+        shadow_color: "#7f3d22"
+        shadow_opacity: 0.42
+        shadow_blur: 8
+        shadow_x: 0
+        shadow_y: 14
+        gravity: north
+        x: 0
+        y: 280
+      - text: |
+          A centered masthead over a quiet paper field,
+          with the collage held low so the title owns the page.
+        mode: caption
+        fill: "#4b2f22"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 46
+        interline_spacing: 10
+        width: 1220
+        gravity: north
+        x: 0
+        y: 650
+
+  - name: text-show-2-rorschach-dossier
+    layout: dossier_column
+    background: [diagonal, "#2a3140", "#6a2226"]
+    treatment: { bg: bg_night, mid: mid_ghost, fg: fg_steel }
+    shadow: hard
+    hero_images:
+      - manhattan-alone-on-mars.png
+      - nite-owl-portrait-yellow.jpg
+      - blood-smiley-helicopters.jpg
+    mid_images:
+      - mars-palace-pink.jpg
+      - rorschach-window-city.jpg
+      - city-roses-purple-wall.jpg
+    hero_slots:
+      - [860, 490, -6, 140, 180]
+      - [860, 490, 4, 260, 820]
+      - [860, 490, -5, 180, 1460]
+    mid_slots:
+      - [540, 300, 8, 1160, 220]
+      - [520, 290, -7, 1080, 1610]
+      - [620, 350, 5, 3050, 1500]
+    text_layers:
+      - text: RORSCHACH
+        mode: label
+        fill: "#fbf4e4"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 236
+        kerning: 14
+        shadow_color: "#120d11"
+        shadow_opacity: 0.48
+        shadow_blur: 10
+        shadow_x: 0
+        shadow_y: 14
+        gravity: northeast
+        x: -180
+        y: 220
+      - text: CASE NOTES
+        mode: label
+        fill: "#d59a6c"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 70
+        kerning: 7
+        gravity: northeast
+        x: -180
+        y: 520
+      - text: |
+          The panels stack like evidence pinned to a wall.
+          Typography lives in the right-hand void, clear of the art.
+        mode: caption
+        fill: "#ded6c7"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 44
+        interline_spacing: 10
+        width: 1120
+        gravity: northeast
+        x: -180
+        y: 720
+
+  - name: text-show-3-watchmen-eclipse
+    layout: eclipse_title
+    background: [radial, "#4e6d86", "#171924"]
+    treatment: { bg: bg_ember, mid: mid_hush, fg: fg_print }
+    shadow: soft
+    hero_images:
+      - silhouette-window-stripes.jpg
+      - rorschach-journal-wall.jpg
+      - blood-clock-massacre.jpg
+    mid_images:
+      - rorschach-blot-reflection.jpg
+      - ozymandias-tv-wall.jpg
+      - manhattan-clock-alley.jpg
+    hero_slots:
+      - [720, 410, -6, 220, 260]
+      - [720, 410, 6, 2900, 260]
+      - [940, 540, 0, 1450, 1400]
+    mid_slots:
+      - [560, 310, -8, 240, 1580]
+      - [560, 310, 8, 3040, 1580]
+      - [620, 350, -5, 1600, 180]
+    text_layers:
+      - text: WATCHMEN
+        mode: label
+        fill: "#fff8ea"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 286
+        kerning: 15
+        glow_color: "#f2bf6a"
+        glow_opacity: 0.34
+        glow_blur: 14
+        gravity: center
+        x: 0
+        y: -120
+      - text: |
+          A restrained central glow, with the collage orbiting the title
+          instead of sitting underneath it.
+        mode: caption
+        fill: "#d7dde6"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 44
+        interline_spacing: 10
+        width: 1240
+        gravity: center
+        x: 0
+        y: 230

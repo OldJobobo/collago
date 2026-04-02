@@ -18,6 +18,14 @@ func ApplySceneFileOverrides(cfg *CLIConfig, sf *SceneFile, scenesFile string) {
 	if !cfg.CLIOutDirSet && sf.OutDir != "" {
 		cfg.OutDir = resolveRelPath(scenesFile, sf.OutDir)
 	}
+	for i := range sf.Scenes {
+		for j := range sf.Scenes[i].TextLayers {
+			tl := &sf.Scenes[i].TextLayers[j]
+			if tl.TextFile != "" {
+				tl.TextFile = resolveRelPath(scenesFile, tl.TextFile)
+			}
+		}
+	}
 }
 
 // resolveRelPath resolves rawPath relative to the directory of baseFile.

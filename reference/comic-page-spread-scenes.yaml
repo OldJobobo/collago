@@ -21,9 +21,9 @@ scenes:
 
     # Hero layer — the three dominant panels
     hero_images:
-      - wp7238479-watchmen-comic-wallpapers.jpg        # Dr. Manhattan on Mars (blue + pink)
-      - wp7238442.jpg                                   # City explosion / Nite Owl II (purple + orange fire)
-      - wp7238470-watchmen-comic-wallpapers.jpg         # Nite Owl action scene (amber)
+      - manhattan-mars-throne.jpg        # Dr. Manhattan on Mars (blue + pink)
+      - city-skyline-fire.jpg                                   # City explosion / Nite Owl II (purple + orange fire)
+      - owlship-gunfight.jpg         # Nite Owl action scene (amber)
     hero_slots:
       # Large centre-top (Dr. Manhattan / featured blue panel)
       - [1180, 660, 0, 1330, 200, fg_cool]
@@ -34,12 +34,12 @@ scenes:
 
     # Mid layer — six supporting panels
     mid_images:
-      - wp7238489-watchmen-comic-wallpapers.jpg         # Rorschach in rain alley (warm ochre)
-      - wp7238450-watchmen-comic-wallpapers.jpg         # Ozymandias TV wall (pink/magenta)
-      - wp7238480-watchmen-comic-wallpapers.jpg         # Nite Owl portrait (yellow/maroon)
-      - watchmen-dr-manhattan-hd-pink-comics-page-wallpaper-12f1c2d02d066e7baad8526510181932.jpg  # Mars palace (pink)
-      - wp7238376-watchmen-comic-wallpapers.jpg         # Rorschach on scaffold (purple/yellow city)
-      - wp7238492-watchmen-comic-wallpapers.jpg         # Psychedelic alien landscape (multi-colour)
+      - rorschach-journal-wall.jpg         # Rorschach in rain alley (warm ochre)
+      - ozymandias-tv-wall.jpg         # Ozymandias TV wall (pink/magenta)
+      - nite-owl-portrait-yellow.jpg         # Nite Owl portrait (yellow/maroon)
+      - mars-palace-pink.jpg  # Mars palace (pink)
+      - rorschach-window-city.jpg         # Rorschach on scaffold (purple/yellow city)
+      - alien-landscape-newsstand.jpg         # Psychedelic alien landscape (multi-colour)
     mid_slots:
       # Far-left narrow vertical strip (newspaper headlines)
       - [190, 700, -3, 72, 170, bg_newsprint]

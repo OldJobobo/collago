@@ -1,0 +1,57 @@
+output_resolution: 4k
+src_dir: ../sources
+out_dir: ../output
+
+treatments:
+  bg_night:   { brightness: 0.90, saturation: 100 }
+  mid_ghost:  { brightness: 0.76, saturation: 52 }
+  fg_steel:   { brightness: 0.98, saturation: 84 }
+
+scenes:
+  - name: text-glow-watchmen-title
+    layout: title_eclipse
+    background: [radial, "#3b5f79", "#171923"]
+    treatment: { bg: bg_night, mid: mid_ghost, fg: fg_steel }
+    shadow: soft
+    hero_images:
+      - rorschach-blot-reflection.jpg
+      - nite-owl-portrait-yellow.jpg
+      - blood-smiley-helicopters.jpg
+    mid_images:
+      - mars-palace-pink.jpg
+      - rorschach-window-city.jpg
+      - city-roses-purple-wall.jpg
+    hero_slots:
+      - [780, 440, -6, 200, 300]
+      - [780, 440, 6, 2860, 300]
+      - [900, 520, 0, 1470, 1390]
+    mid_slots:
+      - [560, 310, -8, 210, 1580]
+      - [560, 310, 8, 3070, 1580]
+      - [600, 340, -5, 1620, 180]
+    text_layers:
+      - text: WATCHMEN
+        mode: label
+        fill: "#ceb8b0"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 298
+        kerning: 22
+        glow_color: "#D8AAAD"
+        glow_opacity: 0.74
+        glow_blur: 12
+        gravity: center
+        x: 0
+        y: -80
+      - text: 
+          Never Compromise,
+          Not even on the face of your Desktop
+        mode: caption
+        fill: "#1196CF"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 42
+        kerning: 4
+        width: 1264
+        gravity: center
+        x: 0
+        y: 99
+     

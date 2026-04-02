@@ -438,18 +438,130 @@ Precedence must be:
 
 ## Phase 5 — Text layers
 
-* `internal/render/text.go`
+Goal: render `text_layers` from scene YAML into the final composite with the
+same 4K-authored scaling model used by slots and text-safe scene composition.
 
-  * `label` and `caption` modes
-  * `DrawingWand` font setup
-  * `os.CreateTemp` for text content
-* `internal/render/composite.go`
+* Add `internal/render/text.go`
 
-  * add text layer loop
+  * implement `BuildTextLayer(spec canvas.Spec, tl config.TextLayer) (*imagick.MagickWand, error)`
+  * keep text rendering isolated from panel/background rendering
+  * resolve defaults for:
+
+    * `mode` → `label`
+    * `opacity` → `1.0`
+    * `gravity` → ImageMagick default-safe fallback
+  * scale authored 4K values through `canvas.Spec` for:
+
+    * `point_size`
+    * `x`, `y`
+    * `width`, `height`
+    * `stroke_width`
+    * `interline_spacing`
+
+* Implement mode-specific text rendering
+
+  * `label` mode:
+
+    * auto-size text using ImageMagick label semantics
+  * `caption` mode:
+
+    * render into a bounded text box using scaled `width`
+    * use `height` when provided
+  * apply shared styling:
+
+    * `font`
+    * `fill`
+    * `stroke_color`
+    * `stroke_width`
+    * `kerning`
+    * `interline_spacing`
+    * `opacity`
+    * `rotate`
+
+* Update `internal/render/composite.go`
+
+  * composite text after background, mid, and hero layers
+  * loop over `sc.TextLayers`
+  * place text using gravity plus scaled `x` / `y` offsets
+  * keep text on top of panels unless z-order is added later
+
+* Validation and error handling
+
+  * reject invalid `mode`
+  * reject empty `text`
+  * reject missing or unreadable fonts
+  * reject `caption` layers without usable width
+  * return scene/index-specific errors such as `scene <name> text[1]: ...`
+
 * Test:
 
+  * add at least one fixture scene using both `label` and `caption`
+  * run `--validate-only --brief` to verify YAML + validation path
+  * run `--probe-render --brief` for visual inspection
   * compare against bash on scenes with `text_layers`
-  * visual diff acceptable because font hinting may shift pixels
+  * accept small visual diffs from font hinting and text rasterisation
+
+## Phase 5.5 — Text effects
+
+Goal: add reusable text effects with an emphasis on title treatment, starting
+with drop shadow and outer glow, while keeping existing `text_layers`
+compatible.
+
+* Extend `internal/config/yaml.go`
+
+  * add optional text effect fields:
+
+    * `shadow_color`
+    * `shadow_opacity`
+    * `shadow_blur`
+    * `shadow_x`
+    * `shadow_y`
+    * `glow_color`
+    * `glow_opacity`
+    * `glow_blur`
+  * preserve zero-value / omitted-field behaviour so existing scenes render
+    unchanged
+
+* Extend `internal/validate/validate.go`
+
+  * validate effect opacity fields in `0..1`
+  * validate blur fields as `>= 0`
+  * allow signed x/y offsets
+  * reject only invalid numeric ranges, not partially specified effects
+
+* Extend `internal/render/text.go`
+
+  * resolve and scale shadow / glow parameters using the same 4K-authored
+    sizing model as the rest of the layout
+  * render a base text layer, then optional glow and shadow layers derived from
+    text alpha
+  * composite effect layers behind the base text before returning the final
+    text wand
+
+* Implement shadow
+
+  * clone the text result
+  * recolor to `shadow_color`
+  * scale alpha by `shadow_opacity`
+  * blur by `shadow_blur`
+  * composite at `shadow_x`, `shadow_y`
+
+* Implement glow
+
+  * clone the text result
+  * recolor to `glow_color`
+  * scale alpha by `glow_opacity`
+  * blur by `glow_blur`
+  * composite centered behind the base text
+
+* Test:
+
+  * add showcase scenes demonstrating:
+
+    * clean poster-style shadow
+    * stronger neon / atmospheric glow
+  * run `--validate-only --brief`
+  * run `--probe-render --brief`
 
 ## Phase 6 — Contact sheet + build report
 
@@ -575,4 +687,3 @@ done
 
 If you want, I can also turn this into a slightly more polished “engineering design doc” style version with a table of contents and tighter wording.
 ```
-

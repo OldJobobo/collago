@@ -21,27 +21,24 @@ type RenderConfig struct {
 	Treatments    map[string]config.Treatment
 	SrcDir        string
 	OutDir        string
-	ShadowStyle   string  // global default: "soft" | "hard"
+	Cache         *renderCache
+	ShadowStyle   string // global default: "soft" | "hard"
 	BgBrightness  float64
 	BgSaturation  float64
 	MidBrightness float64
 	MidSaturation float64
 	FgBrightness  float64
 	FgSaturation  float64
-	Quality       int
 }
 
 // NewRenderConfig builds a RenderConfig from a resolved CLIConfig.
 func NewRenderConfig(cfg *config.CLIConfig, sf *config.SceneFile, spec canvas.Spec) *RenderConfig {
-	quality := 93
-	if cfg.ProbeRender {
-		quality = 82
-	}
 	return &RenderConfig{
 		Spec:          spec,
 		Treatments:    sf.Treatments,
 		SrcDir:        cfg.SrcDir,
 		OutDir:        cfg.OutDir,
+		Cache:         newRenderCache(),
 		ShadowStyle:   cfg.ShadowStyle,
 		BgBrightness:  cfg.BgBrightness,
 		BgSaturation:  cfg.BgSaturation,
@@ -49,7 +46,12 @@ func NewRenderConfig(cfg *config.CLIConfig, sf *config.SceneFile, spec canvas.Sp
 		MidSaturation: cfg.MidSaturation,
 		FgBrightness:  cfg.FgBrightness,
 		FgSaturation:  cfg.FgSaturation,
-		Quality:       quality,
+	}
+}
+
+func (rc *RenderConfig) Destroy() {
+	if rc != nil && rc.Cache != nil {
+		rc.Cache.Destroy()
 	}
 }
 

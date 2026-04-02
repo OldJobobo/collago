@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"runtime"
+	"strings"
 
 	"golang.org/x/sync/errgroup"
 	"gopkg.in/yaml.v3"
@@ -67,6 +68,22 @@ func run(args []string) error {
 
 	// 3. Apply YAML-level path/resolution overrides (CLI > YAML > env > default).
 	config.ApplySceneFileOverrides(cfg, &sf, scenesFile)
+
+	// 3.5. Load text_file content into text layers after path resolution.
+	for i := range sf.Scenes {
+		for j := range sf.Scenes[i].TextLayers {
+			tl := &sf.Scenes[i].TextLayers[j]
+			if tl.TextFile == "" {
+				continue
+			}
+			textData, err := os.ReadFile(tl.TextFile)
+			if err != nil {
+				return fatalf("failed to read text_file for scene %s: %s", sf.Scenes[i].Name, tl.TextFile)
+			}
+			tl.Text = strings.TrimRight(string(textData), "\n")
+			tl.TextFile = ""
+		}
+	}
 
 	// 4. Validate/adjust preview modes.
 	if cfg.ValidateOnly && cfg.ProbeRender {
@@ -164,9 +181,10 @@ func run(args []string) error {
 
 	// Build render config.
 	rc := render.NewRenderConfig(cfg, &sf, spec)
+	defer rc.Destroy()
 
-	// Parallel scene rendering with a semaphore capped at GOMAXPROCS.
-	sem := make(chan struct{}, runtime.GOMAXPROCS(0))
+	// Parallel scene rendering with a conservative auto worker count.
+	sem := make(chan struct{}, resolveRenderWorkers(cfg.RenderWorkers))
 	eg := new(errgroup.Group)
 	for i := range sf.Scenes {
 		i := i
@@ -196,4 +214,18 @@ func run(args []string) error {
 			l.Path(cfg.OutDir),
 	)
 	return nil
+}
+
+func resolveRenderWorkers(requested int) int {
+	if requested > 0 {
+		return requested
+	}
+	workers := runtime.GOMAXPROCS(0)
+	if workers > 4 {
+		workers = 4
+	}
+	if workers < 1 {
+		workers = 1
+	}
+	return workers
 }

@@ -1,0 +1,49 @@
+output_resolution: uw4k
+src_dir: ../sources
+out_dir: ../output
+
+treatments:
+  bg_night:  { brightness: 0.82, saturation: 78 }
+  mid_ghost: { brightness: 0.76, saturation: 0 }
+  fg_steel:  { brightness: 0.98, saturation: 84 }
+
+scenes:
+  - name: text-ascii-watchmen
+    layout: ascii_title_field
+    background: [diagonal, "#1e2633", "#6d2a2f"]
+    treatment: { bg: bg_night, mid: mid_ghost, fg: fg_steel }
+    shadow: soft
+    hero_images:
+      - manhattan-alone-on-mars.png
+      - nite-owl-portrait-yellow.jpg
+      - blood-smiley-helicopters.jpg
+    mid_images:
+      - mars-palace-pink.jpg
+      - rorschach-window-city.jpg
+      - city-roses-purple-wall.jpg
+    hero_slots:
+      - [640, 360, -6, 180, 240]
+      - [820, 470, 0, 1520, 1510]
+      - [640, 360, 6, 3020, 260]
+    mid_slots:
+      - [520, 290, -8, 180, 1610]
+      - [520, 290, 8, 3140, 1600]
+      - [560, 310, -5, 1670, 170]
+    text_layers:
+      - text_file: ../reference/watchmen-ascii-title.txt
+        mode: pre
+        fill: "#f4eee0"
+        font: /usr/share/fonts/TTF/JetBrainsMono-ExtraBold.ttf
+        point_size: 42
+        interline_spacing: -1
+        kerning: -1
+        width: 3280
+        shadow_color: "#120d10"
+        shadow_opacity: 0.55
+        shadow_blur: 6
+        shadow_x: 8
+        shadow_y: 10
+        gravity: north
+        x: 0
+        y: 777
+      

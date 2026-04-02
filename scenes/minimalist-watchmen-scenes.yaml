@@ -49,7 +49,7 @@ scenes:
     layout: monolith
     background: [vertical, "#1A1B25", "#0E0F14"]  # midnight navy → near-black
     bg_image:
-      source: wp7238492-watchmen-comic-wallpapers.jpg
+      source: alien-landscape-newsstand.jpg
       fit: fill
       blur: 34
       brightness: 0.26
@@ -66,13 +66,13 @@ scenes:
     hero_slots:
       - [1540, 2080, 0, 2180, 40, fg_vivid]
     hero_images:
-      - watchmen-dr-manhattan-wallpaper-820112d01dc61ebbca5872f5c0e82932.jpg
+      - manhattan-space-portrait.jpg
 
     # One thin counterweight: 220px wide, tall, far left. Silent. Not two columns.
     mid_slots:
       - [220, 1680, 0, 220, 240, mid_ghost]
     mid_images:
-      - wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
+      - rorschach-blot-reflection.jpg
 
   # ---------------------------------------------------------------------------
   # 2. VIGIL
@@ -90,7 +90,7 @@ scenes:
     layout: radial_triptych
     background: [radial, "#EAD5C4", "#D8C4B4"]  # warm cream center → deeper paper edge
     bg_image:
-      source: wp7238479-watchmen-comic-wallpapers.jpg
+      source: manhattan-mars-throne.jpg
       fit: fill
       blur: 42
       brightness: 1.06
@@ -128,7 +128,7 @@ scenes:
     layout: radial_bottom_strip
     background: [radial, "#1E4A7A", "#080E1C"]  # deep electric blue → near-black
     bg_image:
-      source: watchmen-dr-manhattan-hd-pink-comics-page-wallpaper-12f1c2d02d066e7baad8526510181932.jpg
+      source: mars-palace-pink.jpg
       fit: fill
       blur: 18
       brightness: 0.42
@@ -148,7 +148,7 @@ scenes:
       - [3000, 860, 0, 140,  300, fg_vivid]    # primary — wide, upper-left
       - [2000, 520, 0, 1700, 1420, mid_haze]   # secondary — narrower, lower-right
     hero_images:
-      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg
+      - blood-clock-massacre.jpg
 
     # Corner accents: small panels that sit in the void corners just enough to make
     # the negative space feel intentional rather than accidental.

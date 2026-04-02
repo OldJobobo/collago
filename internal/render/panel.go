@@ -13,17 +13,50 @@ const (
 )
 
 // BuildPanel resizes, frames, rotates, and colour-grades a single source image.
-// For "mid" it fill-resizes then centre-crops to maxW×maxH; for "hero" it
-// fit-resizes preserving aspect ratio.  For soft shadow the shadow is baked
-// in here; hard shadow is applied at composite time by ComposeScene.
+// Hero panels always fit within the slot preserving aspect ratio. Mid panels
+// prefer a cover crop, but fall back to fit-resize when the source and slot
+// orientations conflict to avoid excessive cropping of portrait artwork.
+// For soft shadow the shadow is baked in here; hard shadow is applied at
+// composite time by ComposeScene.
 // The returned wand is owned by the caller and must be Destroy()ed.
-func BuildPanel(layer, shadowStyle, sourcePath string, maxW, maxH int,
+func BuildPanel(cache *renderCache, layer, shadowStyle, sourcePath string, maxW, maxH int,
 	rotate, brightness, saturation float64,
 ) (*imagick.MagickWand, error) {
-	mw := imagick.NewMagickWand()
-	if err := mw.ReadImage(sourcePath); err != nil {
-		mw.Destroy()
-		return nil, fmt.Errorf("ReadImage %s: %w", sourcePath, err)
+	panelKey := imageKey("panel", sourcePath, layer, shadowStyle, maxW, maxH,
+		fmt.Sprintf("%.4f", rotate), fmt.Sprintf("%.4f", brightness), fmt.Sprintf("%.4f", saturation))
+	if cache != nil {
+		if panel, ok := cache.ClonePanel(panelKey); ok {
+			return panel, nil
+		}
+		if err := cache.Once(panelKey, func() error {
+			if cached, ok := cache.ClonePanel(panelKey); ok {
+				cached.Destroy()
+				return nil
+			}
+			panel, err := buildPanelUncached(cache, layer, shadowStyle, sourcePath, maxW, maxH, rotate, brightness, saturation)
+			if err != nil {
+				return err
+			}
+			cache.StorePanel(panelKey, panel)
+			panel.Destroy()
+			return nil
+		}); err != nil {
+			return nil, err
+		}
+		if panel, ok := cache.ClonePanel(panelKey); ok {
+			return panel, nil
+		}
+		return nil, fmt.Errorf("panel missing from cache: %s", sourcePath)
+	}
+	return buildPanelUncached(cache, layer, shadowStyle, sourcePath, maxW, maxH, rotate, brightness, saturation)
+}
+
+func buildPanelUncached(cache *renderCache, layer, shadowStyle, sourcePath string, maxW, maxH int,
+	rotate, brightness, saturation float64,
+) (*imagick.MagickWand, error) {
+	mw, err := loadSourceImage(cache, sourcePath)
+	if err != nil {
+		return nil, err
 	}
 	mw.SetFirstIterator()
 
@@ -32,8 +65,14 @@ func BuildPanel(layer, shadowStyle, sourcePath string, maxW, maxH int,
 
 	switch layer {
 	case "mid":
-		// Matches bash: -resize WxH^ -gravity center -extent WxH
-		if err := fillResize(mw, srcW, srcH, maxW, maxH); err != nil {
+		// Mid slots are usually authored for cover-style crops, but portrait
+		// inputs placed into wide slots get over-cropped. In that mismatch case,
+		// match hero behaviour and fit within the slot instead.
+		resize := fillResize
+		if shouldFitMid(srcW, srcH, maxW, maxH) {
+			resize = fitResize
+		}
+		if err := resize(mw, srcW, srcH, maxW, maxH); err != nil {
 			mw.Destroy()
 			return nil, err
 		}
@@ -153,6 +192,15 @@ func fitResize(mw *imagick.MagickWand, srcW, srcH, dstW, dstH int) error {
 		return fmt.Errorf("fitResize ResizeImage: %w", err)
 	}
 	return nil
+}
+
+func shouldFitMid(srcW, srcH, dstW, dstH int) bool {
+	srcLandscape := srcW > srcH
+	srcPortrait := srcH > srcW
+	dstLandscape := dstW > dstH
+	dstPortrait := dstH > dstW
+
+	return (srcLandscape && dstPortrait) || (srcPortrait && dstLandscape)
 }
 
 // addBorder implements -bordercolor frameColor -border px.

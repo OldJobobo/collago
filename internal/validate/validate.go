@@ -38,6 +38,9 @@ func Settings(cfg *config.CLIConfig, sf *config.SceneFile) error {
 	if err := outputResolution(cfg.OutputResolution, "--output-resolution"); err != nil {
 		return err
 	}
+	if cfg.RenderWorkers < 0 {
+		return fmt.Errorf("invalid --render-workers: %d", cfg.RenderWorkers)
+	}
 	if sf.OutputResolution != "" {
 		if err := outputResolution(sf.OutputResolution, "scene file output_resolution"); err != nil {
 			return err
@@ -216,11 +219,22 @@ func textLayerBlock(layers []config.TextLayer, sceneName string) error {
 	label := sceneName + " text_layers"
 	for i, tl := range layers {
 		ref := fmt.Sprintf("%s[%d]", label, i)
-		if tl.Text == "" {
+		if tl.Text == "" && tl.TextFile == "" {
+			return fmt.Errorf("%s must define non-empty text or text_file", ref)
+		}
+		if tl.Text != "" && tl.TextFile != "" {
+			return fmt.Errorf("%s cannot define both text and text_file", ref)
+		}
+		if tl.TextFile != "" {
+			if strings.TrimSpace(tl.TextFile) == "" {
+				return fmt.Errorf("%s.text_file must be non-empty", ref)
+			}
+		}
+		if tl.Text != "" && strings.TrimSpace(tl.Text) == "" {
 			return fmt.Errorf("%s must define non-empty text", ref)
 		}
 		switch tl.Mode {
-		case "", "label", "caption":
+		case "", "label", "caption", "pre":
 		default:
 			return fmt.Errorf("invalid %s.mode: %s", ref, tl.Mode)
 		}
@@ -236,13 +250,26 @@ func textLayerBlock(layers []config.TextLayer, sceneName string) error {
 		if tl.PointSize < 0 {
 			return fmt.Errorf("invalid %s.point_size: %d", ref, tl.PointSize)
 		}
-		if tl.Kerning < 0 {
-			return fmt.Errorf("invalid %s.kerning: %g", ref, tl.Kerning)
-		}
 		if tl.Opacity != 0 {
 			if err := floatRange(tl.Opacity, 0, 1, ref+".opacity"); err != nil {
 				return err
 			}
+		}
+		if tl.ShadowOpacity != 0 {
+			if err := floatRange(tl.ShadowOpacity, 0, 1, ref+".shadow_opacity"); err != nil {
+				return err
+			}
+		}
+		if tl.GlowOpacity != 0 {
+			if err := floatRange(tl.GlowOpacity, 0, 1, ref+".glow_opacity"); err != nil {
+				return err
+			}
+		}
+		if tl.ShadowBlur < 0 {
+			return fmt.Errorf("invalid %s.shadow_blur: %g", ref, tl.ShadowBlur)
+		}
+		if tl.GlowBlur < 0 {
+			return fmt.Errorf("invalid %s.glow_blur: %g", ref, tl.GlowBlur)
 		}
 		if tl.Width < 0 {
 			return fmt.Errorf("invalid %s.width: %d", ref, tl.Width)
@@ -250,7 +277,7 @@ func textLayerBlock(layers []config.TextLayer, sceneName string) error {
 		if tl.Height < 0 {
 			return fmt.Errorf("invalid %s.height: %d", ref, tl.Height)
 		}
-		if tl.Mode == "caption" && tl.Width == 0 {
+		if (tl.Mode == "caption" || tl.Mode == "pre") && tl.Width == 0 {
 			return fmt.Errorf("%s.width is required when mode=caption", ref)
 		}
 	}

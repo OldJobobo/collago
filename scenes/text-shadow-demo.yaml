@@ -1,0 +1,58 @@
+output_resolution: 4k
+src_dir: ../sources
+out_dir: ../output
+
+treatments:
+  bg_paper:   { brightness: 0.94, saturation: 88 }
+  mid_hush:   { brightness: 0.74, saturation: 54 }
+  fg_print:   { brightness: 1.02, saturation: 96 }
+
+scenes:
+  - name: text-shadow-watchmen-title
+    layout: title_field
+    background: [vertical, "#f1dfb8", "#b9773f"]
+    treatment: { bg: bg_paper, mid: mid_hush, fg: fg_print }
+    shadow: hard
+    hero_images:
+      - city-skyline-fire.jpg
+      - alley-fight-purple.jpg
+      - blood-clock-massacre.jpg
+    mid_images:
+      - rorschach-blot-reflection.jpg
+      - ozymandias-tv-wall.jpg
+      - manhattan-clock-alley.jpg
+    hero_slots:
+      - [720, 410, -5, 200, 1290]
+      - [940, 540, 0, 1450, 1210]
+      - [720, 410, 5, 2920, 1290]
+    mid_slots:
+      - [560, 310, -8, 180, 690]
+      - [560, 310, 8, 3100, 690]
+      - [560, 310, -5, 1640, 1610]
+    text_layers:
+      - text: WATCHMEN
+        mode: label
+        fill: "#fff8eb"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 292
+        kerning: 16
+        shadow_color: "#8e4829"
+        shadow_opacity: 0.44
+        shadow_blur: 8
+        shadow_x: 0
+        shadow_y: 14
+        gravity: north
+        x: 0
+        y: 250
+      - text: |
+          Warm paper field, low collage weight,
+          and a poster-style masthead shadow.
+        mode: caption
+        fill: "#533526"
+        font: /usr/share/fonts/noto/NotoSans-CondensedExtraBold.ttf
+        point_size: 44
+        interline_spacing: 10
+        width: 1160
+        gravity: north
+        x: 0
+        y: 620

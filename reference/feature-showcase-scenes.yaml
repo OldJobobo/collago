@@ -26,7 +26,7 @@ scenes:
     layout: monolith
     background: [diagonal, "#4f2738", "#133f4b"]
     bg_image:
-      source: wp7238492-watchmen-comic-wallpapers.jpg
+      source: alien-landscape-newsstand.jpg
       fit: fill
       blur: 6
       brightness: 0.62
@@ -37,13 +37,13 @@ scenes:
     treatment: { bg: bg_ink, mid: mid_hushed, fg: fg_pop }
     shadow: hard
     hero_images:
-      - watchmen-wallpaper-02d9f1b5979a513085bffb85c2d9f230.jpg
-      - wallhaven-x17rq3_LE_upscale_gentle_x2.jpg
-      - wp7238442.jpg
+      - blood-smiley-helicopters.jpg
+      - alley-fight-purple.jpg
+      - city-skyline-fire.jpg
     mid_images:
-      - wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
-      - wallhaven-8xkqz1_LE_upscale_gentle_x2.jpg
-      - watchmen-dr-manhattan-hd-pink-comics-page-wallpaper-12f1c2d02d066e7baad8526510181932.jpg
+      - rorschach-blot-reflection.jpg
+      - cracked-smiley-closeup.jpg
+      - mars-palace-pink.jpg
     hero_slots:
       - [1460, 820, 0, 1190, 240]
       - [920, 520, -6, 180, 1280]
@@ -60,7 +60,7 @@ scenes:
     layout: contact_sheet
     background: [solid, "#1683b4", "#d04a77"]
     bg_image:
-      source: wallhaven-1jd56v_LE_upscale_gentle_x2.jpg
+      source: silhouette-window-stripes.jpg
       fit: fill
       blur: 14
       brightness: 0.92
@@ -73,14 +73,14 @@ scenes:
     treatment: { bg: bg_cool, mid: mid_neutral, fg: fg_paper }
     shadow: soft
     hero_images:
-      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg
-      - wallhaven-nev8o4_LE_upscale_gentle_x2.jpg
-      - wp7238479-watchmen-comic-wallpapers.jpg
-      - wallhaven-j81g2w_LE_upscale_gentle_x2.jpg
+      - blood-clock-massacre.jpg
+      - city-roses-purple-wall.jpg
+      - manhattan-mars-throne.jpg
+      - manhattan-clock-alley.jpg
     mid_images:
-      - wp7238450-watchmen-comic-wallpapers.jpg
-      - wp7238376-watchmen-comic-wallpapers.jpg
-      - wallhaven-m3kkrm.png
+      - ozymandias-tv-wall.jpg
+      - rorschach-window-city.jpg
+      - manhattan-alone-on-mars.png
     hero_slots:
       - [900, 500, -3, 140, 120]
       - [900, 500, 2, 1120, 90]
@@ -101,7 +101,7 @@ scenes:
     layout: bridge_collapse
     background: [radial, "#c07f32", "#1e2d67"]
     bg_image:
-      source: wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
+      source: rorschach-blot-reflection.jpg
       fit: fill
       blur: 28
       brightness: 0.72
@@ -112,11 +112,11 @@ scenes:
     treatment: { bg: bg_glow, mid: mid_dust, fg: fg_neon }
     shadow: hard
     hero_images:
-      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg
-      - wp7238480-watchmen-comic-wallpapers.jpg
-      - wallhaven-zxqwkj_LE_upscale_gentle (1).jpg
-      - wp7238489-watchmen-comic-wallpapers.jpg
-      - watchmen-wallpaper-02d9f1b5979a513085bffb85c2d9f230.jpg
+      - blood-clock-massacre.jpg
+      - nite-owl-portrait-yellow.jpg
+      - neon-street-pink.jpg
+      - rorschach-journal-wall.jpg
+      - blood-smiley-helicopters.jpg
     mid_slots:
       - [660, 360, -10, 990, 160, mid_ghost]
       - [660, 360, 10, 2190, 160, mid_ghost]
@@ -135,7 +135,7 @@ scenes:
     layout: radial_bridge
     background: [radial, "#806878", "#173e4f"]
     bg_image:
-      source: watchmen-wallpaper-02d9f1b5979a513085bffb85c2d9f230.jpg
+      source: blood-smiley-helicopters.jpg
       fit: fill
       blur: 18
       brightness: 0.74
@@ -148,11 +148,11 @@ scenes:
     treatment: { bg: bg_smoke, mid: mid_hushed, fg: fg_paper }
     shadow: hard
     hero_images:
-      - wallhaven-m3kkrm.png
-      - wallhaven-x17rq3_LE_upscale_gentle_x2.jpg
-      - wp7238442.jpg
-      - wp7238470-watchmen-comic-wallpapers.jpg
-      - wp7238492-watchmen-comic-wallpapers.jpg
+      - manhattan-alone-on-mars.png
+      - alley-fight-purple.jpg
+      - city-skyline-fire.jpg
+      - owlship-gunfight.jpg
+      - alien-landscape-newsstand.jpg
     mid_slots:
       - [760, 420, -7, 300, 980, mid_ghost]
       - [740, 410, 8, 1020, 260, mid_dust]
@@ -172,7 +172,7 @@ scenes:
     layout: radial_bottom_strip
     background: [radial, "#cf833b", "#552748"]
     bg_image:
-      source: 1920x1080-px-comics-watchmen-animals-horses-hd-art-wallpaper-d9d0e85d01ea5d4b26d7c82fc031263d.jpg
+      source: watchmen-horses-yellow.jpg
       fit: fill
       blur: 10
       brightness: 0.88
@@ -183,11 +183,11 @@ scenes:
     treatment: { bg: bg_glow, mid: mid_neutral, fg: fg_pop }
     shadow: hard
     hero_images:
-      - wp7238450-watchmen-comic-wallpapers.jpg
-      - watchmen-dr-manhattan-hd-pink-comics-page-wallpaper-12f1c2d02d066e7baad8526510181932.jpg
-      - wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
-      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg
-      - wp7238489-watchmen-comic-wallpapers.jpg
+      - ozymandias-tv-wall.jpg
+      - mars-palace-pink.jpg
+      - rorschach-blot-reflection.jpg
+      - blood-clock-massacre.jpg
+      - rorschach-journal-wall.jpg
     mid_slots:
       - [760, 420, 7, 280, 330, mid_dust]
       - [740, 410, -8, 1180, 520, mid_hushed]

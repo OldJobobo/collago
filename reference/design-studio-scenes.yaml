@@ -124,7 +124,7 @@ scenes:
     layout: cinematic_arc
     background: [radial, "#1A3A5C", "#06060E"]  # cold steel blue center → near-black edges
     bg_image:
-      source: wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
+      source: rorschach-blot-reflection.jpg
       fit: fill
       blur: 26
       brightness: 0.46
@@ -171,11 +171,11 @@ scenes:
       # Declared in slot order to control the visual flow: vivid → vivid → atmospheric → fading → dark.
       # Without this, the allocator puts the near-black Dr. Manhattan space image at step 2,
       # creating an invisible void that breaks the cascade's visual continuity.
-      - wallhaven-nev8o4_LE_upscale_gentle_x2.jpg                             # step 1 — roses, vivid warm
-      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg               # step 2 — Comedian smiley, vivid orange
-      - wallhaven-1jd56v_LE_upscale_gentle_x2.jpg                             # step 3 — center pivot, atmospheric
-      - wallhaven-x17rq3_LE_upscale_gentle_x2.jpg                             # step 4 — silhouette, quieting
-      - watchmen-dr-manhattan-wallpaper-820112d01dc61ebbca5872f5c0e82932.jpg  # step 5 — dark space, smallest slot
+      - city-roses-purple-wall.jpg                             # step 1 — roses, vivid warm
+      - blood-clock-massacre.jpg               # step 2 — Comedian smiley, vivid orange
+      - silhouette-window-stripes.jpg                             # step 3 — center pivot, atmospheric
+      - alley-fight-purple.jpg                             # step 4 — silhouette, quieting
+      - manhattan-space-portrait.jpg  # step 5 — dark space, smallest slot
     hero_slots:
       - [1320, 740, -6, 40,   40]    # step 1 — largest, top-left, most leftward tilt
       - [1100, 620, -3, 700,  490]   # step 2 — medium-large, descending
@@ -209,7 +209,7 @@ scenes:
     layout: perimeter_ring
     background: [solid, "#0B0C10", "#0B0C10"]  # uniform near-black — center is the void
     bg_image:
-      source: wp7238492-watchmen-comic-wallpapers.jpg
+      source: alien-landscape-newsstand.jpg
       fit: fill
       blur: 34
       brightness: 0.36

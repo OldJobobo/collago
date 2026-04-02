@@ -14,7 +14,7 @@ scenes:
     layout: monolith
     background: [diagonal, "#582444", "#11766A"] # dark steel into bruised crimson
     bg_image:
-      source: wp7238492-watchmen-comic-wallpapers.jpg
+      source: alien-landscape-newsstand.jpg
       fit: fill
       blur: 18
       brightness: 0.60

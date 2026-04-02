@@ -17,7 +17,7 @@ scenes:
     layout: eclipse_spine
     background: [radial, "#14304a", "#521f32"]
     bg_image:
-      source: watchmen-dr-manhattan-hd-pink-comics-page-wallpaper-12f1c2d02d066e7baad8526510181932.jpg
+      source: mars-palace-pink.jpg
       fit: fill
       blur: 20
       brightness: 0.56
@@ -49,7 +49,7 @@ scenes:
     layout: eclipse_heart
     background: [radial, "#1a2848", "#6a2332"]
     bg_image:
-      source: wp7238492-watchmen-comic-wallpapers.jpg
+      source: alien-landscape-newsstand.jpg
       fit: fill
       blur: 22
       brightness: 0.50
@@ -62,20 +62,20 @@ scenes:
     treatment: { bg: bg_noir, mid: mid_smoke, fg: fg_glow }
     shadow: hard
     hero_images:
-      - wallhaven-m3kkrm.png
-      - watchmen-dr-manhattan-wallpaper-820112d01dc61ebbca5872f5c0e82932.jpg
-      - wp7238442.jpg
-      - wallhaven-x17rq3_LE_upscale_gentle_x2.jpg
-      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg
+      - manhattan-alone-on-mars.png
+      - manhattan-space-portrait.jpg
+      - city-skyline-fire.jpg
+      - alley-fight-purple.jpg
+      - blood-clock-massacre.jpg
     mid_images:
-      - wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
-      - wallhaven-j81g2w_LE_upscale_gentle_x2.jpg
-      - wallhaven-nev8o4_LE_upscale_gentle_x2.jpg
-      - wallhaven-8xkqz1_LE_upscale_gentle_x2.jpg
-      - wp7238480-watchmen-comic-wallpapers.jpg
-      - wp7238470-watchmen-comic-wallpapers.jpg
-      - wp7238479-watchmen-comic-wallpapers.jpg
-      - watchmen-wallpaper-02d9f1b5979a513085bffb85c2d9f230.jpg
+      - rorschach-blot-reflection.jpg
+      - manhattan-clock-alley.jpg
+      - city-roses-purple-wall.jpg
+      - cracked-smiley-closeup.jpg
+      - nite-owl-portrait-yellow.jpg
+      - owlship-gunfight.jpg
+      - manhattan-mars-throne.jpg
+      - blood-smiley-helicopters.jpg
     hero_slots:
       - [1320, 760, 0, 1260, 670, fg_glow]
       - [700, 420, -7, 330, 250, fg_steel]

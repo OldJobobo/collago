@@ -22,16 +22,16 @@ scenes:
     treatment: { bg: bw_bg, mid: bw_mid, fg: bw_fg }
     shadow: hard
     hero_images: # full declarative hero layer
-      - wallhaven-m3kkrm.png
-      - wp7238480-watchmen-comic-wallpapers.jpg
-      - wp7238442.jpg
+      - manhattan-alone-on-mars.png
+      - nite-owl-portrait-yellow.jpg
+      - city-skyline-fire.jpg
     mid_images: # full declarative midground layer
-      - wallhaven-gjqyrq_LE_upscale_gentle_x2.jpg
-      - wallhaven-8xkqz1_LE_upscale_gentle_x2.jpg
-      - wallhaven-j81g2w_LE_upscale_gentle_x2.jpg
-      - wallhaven-nev8o4_LE_upscale_gentle_x2.jpg
-      - watchmen-dr-manhattan-hd-pink-comics-page-wallpaper-12f1c2d02d066e7baad8526510181932.jpg
-      - watchmen-dr-manhattan-wallpaper-820112d01dc61ebbca5872f5c0e82932.jpg
+      - rorschach-blot-reflection.jpg
+      - cracked-smiley-closeup.jpg
+      - manhattan-clock-alley.jpg
+      - city-roses-purple-wall.jpg
+      - mars-palace-pink.jpg
+      - manhattan-space-portrait.jpg
     hero_slots:
       - [1460, 820, 0, 1190, 240]
       - [920, 520, -6, 180, 1280]
@@ -50,12 +50,12 @@ scenes:
     treatment: { bg: bg_magazine, mid: mid_bw_soft, fg: fg_editorial }
     shadow: soft
     hero_images: # partial declarative hero layer; remaining hero slots use the allocator
-      - watchmen-wallpaper-4960188d115a9d7bd61748cf70e1064d.jpg
-      - wallhaven-x17rq3_LE_upscale_gentle_x2.jpg
-      - wp7238479-watchmen-comic-wallpapers.jpg
+      - blood-clock-massacre.jpg
+      - alley-fight-purple.jpg
+      - manhattan-mars-throne.jpg
     mid_images: # partial declarative midground layer
-      - wp7238450-watchmen-comic-wallpapers.jpg
-      - wp7238376-watchmen-comic-wallpapers.jpg
+      - ozymandias-tv-wall.jpg
+      - rorschach-window-city.jpg
     hero_slots:
       - [900, 500, -3, 140, 120]
       - [900, 500, 2, 1120, 90]

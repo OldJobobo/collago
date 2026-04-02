@@ -14,6 +14,7 @@ type CLIConfig struct {
 	OutDir              string
 	ScenesFile          string
 	OutputResolution    string
+	RenderWorkers       int
 	BgMode              string
 	BgStyle             string
 	BgBrightness        float64
@@ -52,6 +53,7 @@ func ParseFlags(args []string) (*CLIConfig, error) {
 	outDir := fs.String("out-dir", "", "output directory")
 	scenesFile := fs.String("scenes-file", "", "scene definition YAML file")
 	outputRes := fs.String("output-resolution", "", "output size preset: hd, qhd, 4k, 6k, uwqhd, uw4k")
+	renderWorkers := fs.Int("render-workers", 0, "number of scenes to render concurrently (0 = auto)")
 	bgMode := fs.String("bg-mode", "", "background mode: default or random")
 	bgStyle := fs.String("bg-style", "", "background style override: default, solid, vertical, diagonal, radial, random")
 	bgBrightness := fs.Float64("bg-brightness", 0, "background brightness multiplier")
@@ -116,6 +118,7 @@ func ParseFlags(args []string) (*CLIConfig, error) {
 	applyF64(&cfg.MidSaturation, *midSaturation, fs.Changed("mid-saturation"), "MID_SATURATION", 75)
 	applyF64(&cfg.FgBrightness, *fgBrightness, fs.Changed("fg-brightness"), "FG_BRIGHTNESS", 1.0)
 	applyF64(&cfg.FgSaturation, *fgSaturation, fs.Changed("fg-saturation"), "FG_SATURATION", 100)
+	applyInt(&cfg.RenderWorkers, *renderWorkers, fs.Changed("render-workers"), "RENDER_WORKERS", 0)
 
 	return cfg, nil
 }
@@ -147,6 +150,20 @@ func applyF64(dst *float64, cliVal float64, cliSet bool, envKey string, defaultV
 	if v := os.Getenv(envKey); v != "" {
 		if f, err := strconv.ParseFloat(v, 64); err == nil {
 			*dst = f
+			return
+		}
+	}
+	*dst = defaultVal
+}
+
+func applyInt(dst *int, cliVal int, cliSet bool, envKey string, defaultVal int) {
+	if cliSet {
+		*dst = cliVal
+		return
+	}
+	if v := os.Getenv(envKey); v != "" {
+		if n, err := strconv.Atoi(v); err == nil {
+			*dst = n
 			return
 		}
 	}
